@@ -1,0 +1,6 @@
+.DS_Store
+*.swp
+
+# Unblurred source screenshots. These contain identifiable faces and agent
+# names and must never be published. Kept locally only.
+shots/orig/

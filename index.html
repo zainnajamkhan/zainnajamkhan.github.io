@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zain Najam Khan — iOS Engineer</title>
+<meta name="description" content="iOS engineer. Bayut, dubizzle and OLX. Production LLM features, agentic tooling, and making large old codebases fast again.">
+<meta property="og:title" content="Zain Najam Khan — iOS Engineer">
+<meta property="og:description" content="iOS engineer. Bayut, dubizzle and OLX. Production LLM features, agentic tooling, and making large old codebases fast again.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌘</text></svg>">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f6f6f4;
+  --surface:#ffffff;
+  --ink:#0d0f12;
+  --ink-2:#3c4149;
+  --muted:#71757c;
+  --faint:#a4a8ae;
+  --hairline:#e2e2de;
+  --accent:#2a78d6;
+  --accent-soft:rgba(42,120,214,.10);
+  --grid-empty:#e6e6e2;
+  --shadow:0 1px 2px rgba(13,15,18,.04),0 8px 24px rgba(13,15,18,.06);
+  --shadow-lift:0 2px 4px rgba(13,15,18,.06),0 18px 48px rgba(13,15,18,.12);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --edge:clamp(20px,5vw,64px);
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --paper:#0a0b0d;
+    --surface:#131519;
+    --ink:#f4f5f7;
+    --ink-2:#c2c6cd;
+    --muted:#8b9099;
+    --faint:#5d626a;
+    --hairline:#22252a;
+    --accent:#4a95ea;
+    --accent-soft:rgba(74,149,234,.14);
+    --grid-empty:#1c1f24;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    --shadow-lift:0 2px 4px rgba(0,0,0,.5),0 18px 48px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0a0b0d; --surface:#131519; --ink:#f4f5f7; --ink-2:#c2c6cd;
+  --muted:#8b9099; --faint:#5d626a; --hairline:#22252a;
+  --accent:#4a95ea; --accent-soft:rgba(74,149,234,.14); --grid-empty:#1c1f24;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.5),0 18px 48px rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--edge)}
+
+/* ── top bar ─────────────────────────────────────────── */
+.bar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  background:color-mix(in srgb,var(--paper) 82%,transparent);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+.bar.stuck{border-bottom-color:var(--hairline)}
+/* While the page is moving, cards must not react to the pointer passing over
+   them. Expanding a spec sheet mid scroll shifts everything below it. */
+.scrolling .card{pointer-events:none}
+.bar-in{display:flex;align-items:center;gap:20px;height:58px}
+.mark{font-family:var(--mono);font-size:13px;letter-spacing:.06em;font-weight:600;margin-right:auto}
+.bar nav{display:flex;gap:22px}
+.bar nav a{
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.bar nav a:hover{color:var(--ink)}
+@media(max-width:720px){.bar nav{display:none}}
+.tgl{
+  width:34px;height:34px;border-radius:9px;border:1px solid var(--hairline);
+  background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;
+  transition:color .2s,border-color .2s,transform .2s;
+}
+.tgl:hover{color:var(--ink);border-color:var(--faint)}
+.tgl:active{transform:scale(.94)}
+.tgl svg{width:15px;height:15px}
+:root:not([data-theme="dark"]) .moon{display:none}
+:root[data-theme="dark"] .sun{display:none}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])) .sun{display:none}
+  :root:where(:not([data-theme="light"])) .moon{display:block}
+}
+
+/* ── hero ────────────────────────────────────────────── */
+.hero{padding:clamp(56px,11vw,124px) 0 clamp(40px,6vw,64px)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:26px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:#25a55b;box-shadow:0 0 0 3px rgba(37,165,91,.16)}
+h1{
+  font-size:clamp(2.9rem,9.2vw,6.6rem);line-height:.92;letter-spacing:-.045em;
+  font-weight:800;margin:0 0 26px;
+}
+h1 .ln{display:block;overflow:hidden}
+h1 .ln span{display:block;transform:translateY(105%);animation:rise .95s cubic-bezier(.16,1,.3,1) forwards}
+h1 .ln:nth-child(2) span{animation-delay:.09s}
+@keyframes rise{to{transform:translateY(0)}}
+.lede{
+  font-size:clamp(1.06rem,2.1vw,1.32rem);line-height:1.5;color:var(--ink-2);
+  max-width:60ch;margin:0 0 34px;opacity:0;animation:fade .8s .34s ease forwards;
+}
+.lede b{color:var(--ink);font-weight:600}
+@keyframes fade{to{opacity:1}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:fade .8s .46s ease forwards}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border-radius:11px;
+  font-size:14px;font-weight:550;text-decoration:none;border:1px solid var(--hairline);
+  background:var(--surface);box-shadow:var(--shadow);
+  transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s,border-color .18s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--faint)}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn svg{width:15px;height:15px;opacity:.75}
+
+/* ── commit grid ─────────────────────────────────────── */
+.commits{margin-top:clamp(44px,7vw,76px)}
+.cap{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;flex-wrap:wrap;
+}
+.grid{
+  display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);
+  gap:3px;height:132px;overflow-x:auto;padding-bottom:4px;
+}
+.cell{width:11px;border-radius:2.5px;background:var(--grid-empty);transform-origin:center}
+.js .cell{transform:scale(0)}
+.cell.on{animation:pop .5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.axis{
+  display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;color:var(--faint);margin-top:9px;
+}
+
+/* ── sections ────────────────────────────────────────── */
+section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--hairline)}
+.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(28px,4vw,46px);flex-wrap:wrap}
+.slabel{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);white-space:nowrap;
+}
+h2{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:0}
+.snote{font-size:15px;color:var(--muted);margin:10px 0 0;max-width:62ch}
+
+/* ── stats ───────────────────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:14px;overflow:hidden}
+.stat{background:var(--surface);padding:22px 20px}
+.stat .n{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:750;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13.5px;color:var(--ink-2);margin-top:7px}
+.stat .s{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:3px}
+.perf{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.pcard{border:1px solid var(--hairline);border-radius:14px;padding:20px;background:var(--surface)}
+.pcard .d{display:flex;align-items:baseline;gap:9px}
+.pcard .pct{font-size:1.9rem;font-weight:750;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.pcard .lbl{font-size:14px;color:var(--ink-2)}
+.pcard .rng{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+
+/* ── work cards ──────────────────────────────────────── */
+.cards{display:grid;gap:16px}
+.card{
+  position:relative;border:1px solid var(--hairline);border-radius:16px;background:var(--surface);
+  overflow:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--faint)}
+.card-in{padding:clamp(22px,3vw,32px)}
+.ctop{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.card h3{font-size:clamp(1.14rem,2.2vw,1.42rem);letter-spacing:-.022em;font-weight:680;margin:0}
+.yr{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.card p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:68ch}
+.card p + p{margin-top:11px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:4px 9px;border-radius:6px;
+  background:var(--accent-soft);color:var(--accent);
+}
+.spec{
+  margin-top:16px;border-top:1px solid var(--hairline);padding-top:14px;
+  display:grid;gap:7px;
+  max-height:0;opacity:0;overflow:hidden;padding-top:0;border-top-color:transparent;
+  transition:max-height .42s cubic-bezier(.16,1,.3,1),opacity .3s,padding-top .42s;
+}
+.card:hover .spec,.card:focus-within .spec{max-height:340px;opacity:1;padding-top:14px;border-top-color:var(--hairline)}
+@media(hover:none){.spec{max-height:340px;opacity:1;padding-top:14px;border-top-color:var(--hairline)}}
+.spec div{display:flex;gap:12px;font-family:var(--mono);font-size:12px;line-height:1.5}
+.spec dt{color:var(--faint);min-width:96px;flex-shrink:0}
+.spec dd{margin:0;color:var(--ink-2)}
+
+/* screenshot slots — phone shaped, drop one to three per card */
+.shots{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.frame{
+  flex:0 1 172px;aspect-ratio:9/19.5;max-height:380px;
+  border:1px dashed var(--hairline);border-radius:18px;background:var(--paper);
+  display:grid;place-items:center;padding:12px;overflow:hidden;
+  font-family:var(--mono);font-size:10.5px;color:var(--faint);text-align:center;line-height:1.5;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s;
+}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.card:hover .frame{border-color:var(--faint)}
+.card:hover .frame:nth-child(1){transform:translateY(-3px)}
+.card:hover .frame:nth-child(2){transform:translateY(-3px);transition-delay:.04s}
+.card:hover .frame:nth-child(3){transform:translateY(-3px);transition-delay:.08s}
+.frame.wide{flex:1 1 100%;aspect-ratio:16/9;max-height:340px;border-radius:12px}
+.frame.wide img{border-radius:11px}
+
+/* ── lists ───────────────────────────────────────────── */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px}
+.m{display:block;text-decoration:none;border:1px solid var(--hairline);border-radius:14px;padding:20px;background:var(--surface);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.m:hover{transform:translateY(-2px);border-color:var(--faint)}
+.m h4{margin:0 0 6px;font-size:16px;font-weight:650;letter-spacing:-.015em}
+.m p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.m .mt{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:11px;display:block}
+
+.wlist{display:grid;gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:14px;overflow:hidden}
+.w{
+  background:var(--surface);padding:18px 20px;display:flex;gap:16px;align-items:baseline;
+  text-decoration:none;transition:background .2s;flex-wrap:wrap;
+}
+.w:hover{background:var(--accent-soft)}
+.w .t{font-weight:560;font-size:15.5px;flex:1;min-width:220px}
+.w .src{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.w .arw{color:var(--faint);font-size:13px;transition:transform .2s}
+.w:hover .arw{transform:translate(3px,-3px);color:var(--accent)}
+
+.skills{display:grid;gap:20px}
+.srow{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+@media(max-width:640px){.srow{grid-template-columns:1fr;gap:8px}}
+.srow .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:13.5px;padding:5px 11px;border-radius:8px;border:1px solid var(--hairline);background:var(--surface)}
+
+/* ── footer ──────────────────────────────────────────── */
+footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
+.fgrid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:34px}
+
+/* ── reveal ──────────────────────────────────────────── */
+.rv{transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .rv{opacity:0;transform:translateY(18px)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  .rv{opacity:1;transform:none}
+  h1 .ln span{transform:none}
+  .lede,.cta{opacity:1}
+  .cell{transform:scale(1)}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <span class="mark">ZNK</span>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#writing">Writing</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="tgl" id="tgl" aria-label="Toggle colour theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>
+      <span class="ln"><span>Zain Najam</span></span>
+      <span class="ln"><span>Khan</span></span>
+    </h1>
+    <p class="lede">
+      iOS engineer on <b>Bayut</b>, <b>dubizzle</b> and <b>OLX</b>, marketplace apps used across the UAE and Pakistan.
+      I ship production LLM features, build the agent tooling my teams work with, and spend most of my time
+      making a large old codebase faster and easier to change.
+    </p>
+    <div class="cta">
+      <a class="btn pri" href="mailto:zainnajam2424@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        Get in touch
+      </a>
+      <a class="btn" href="cv.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg>
+        Download CV
+      </a>
+      <a class="btn" href="https://github.com/zainjm">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/zainnajamkhan/">LinkedIn</a>
+      <a class="btn" href="https://www.upwork.com/freelancers/~0129f66915074e37e2">Upwork</a>
+    </div>
+
+    <div class="commits rv">
+      <div class="cap">
+        <span>Commits &middot; consumer apps monorepo</span>
+        <span>Aug 2024 &rarr; Aug 2026</span>
+      </div>
+      <div class="grid" id="grid" role="img" aria-label="Commit activity from August 2024 to August 2026, 1,926 commits in total, peaking at 188 in July 2025."></div>
+      <div class="axis"><span>Aug 2024</span><span>Aug 2025</span><span>Aug 2026</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="numbers">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="slabel">By the numbers</span>
+      <div>
+        <h2>Two years, counted</h2>
+        <p class="snote">Pulled from git and the GitHub API, not estimated. One repository, the main consumer app.</p>
+      </div>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><div class="n" data-count="1926">0</div><div class="l">Commits</div><div class="s">10,177 file changes</div></div>
+      <div class="stat"><div class="n" data-count="202">0</div><div class="l">Pull requests opened</div><div class="s">144 merged</div></div>
+      <div class="stat"><div class="n" data-count="464">0</div><div class="l">Pull requests reviewed</div><div class="s">2.3&times; those authored</div></div>
+      <div class="stat"><div class="n" data-count="4">0</div><div class="l">Apps shipped on</div><div class="s">Bayut, dubizzle, OLX, Hatla2ee</div></div>
+    </div>
+
+    <div class="perf rv">
+      <div class="pcard">
+        <div class="d"><span class="pct" data-count="23" data-suffix="%">0</span><span class="lbl">fewer app freezes</span></div>
+        <div class="rng">hang rate 71.2 &rarr; 54.6 sec/hour &middot; p90 &middot; one release</div>
+      </div>
+      <div class="pcard">
+        <div class="d"><span class="pct" data-count="31" data-suffix="%">0</span><span class="lbl">fewer dropped frames</span></div>
+        <div class="rng">scroll hitches 3.6 &rarr; 2.5 ms/s &middot; p90 &middot; one release</div>
+      </div>
+      <div class="pcard">
+        <div class="d"><span class="pct" data-count="5" data-suffix="">0</span><span class="lbl">A/B tests run</span></div>
+        <div class="rng">variants and tracking, via Firebase Remote Config</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="slabel">Work</span>
+      <div>
+        <h2>What I have built</h2>
+        <p class="snote">At Dubizzle Labs, where I am a Software Engineer II. Hover any card for the technical detail.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>AI Smart Search</h3><span class="yr">2026</span></div>
+          <p>Search that understands plain English. Type <em>&ldquo;two bedrooms near the marina under 100k, 30 minutes from DIFC&rdquo;</em> and it becomes a real filtered search, commute area included.</p>
+          <p>Property search normally means working down a wall of dropdowns, sliders and toggles, and most people give up somewhere in the middle of it. One sentence replaces the whole thing. It is also the use of AI in a consumer app that I find most convincing, because it takes work away rather than adding a novelty on top.</p>
+          <p>I wrote the instructions the model works from and designed the tool schema it has to answer through, so every argument is typed and every option is a value the app already recognises. Then I built the layer that validates the answer before the app acts on it, because a wrong answer here does not look broken, it looks like a working search showing the wrong results.</p>
+          <div class="tags"><span class="tag">OpenAI API</span><span class="tag">tool calling</span><span class="tag">structured output</span><span class="tag">VIP</span><span class="tag">Algolia</span></div>
+          <dl class="spec">
+            <div><dt>Model</dt><dd>OpenAI Realtime model, called through the API</dd></div>
+            <div><dt>Contract</dt><dd>Tool schema types every argument, enums list allowed values</dd></div>
+            <div><dt>Mapping</dt><dd>~40 handlers: category IDs, price and area ranges, ad features, completion dates</dd></div>
+            <div><dt>Maps</dt><dd>Commute polygons converted to isochrone contours</dd></div>
+            <div><dt>Safety</dt><dd>Parse and validate before applying, invalid filters dropped</dd></div>
+            <div><dt>Rollout</dt><dd>Gated behind remote config, staged release</dd></div>
+          </dl>
+          <!-- SCREENSHOTS: save images into shots/ then replace a frame's text with an img tag, eg:
+               <div class="frame"><img src="shots/search-1.png" alt="AI Smart Search"></div>
+               Delete any frame you do not fill. Use class="frame wide" for a landscape image. -->
+          <div class="shots">
+            <div class="frame"><img src="shots/search-1.png" alt="Bayut home screen with the AI search bar" loading="lazy"></div>
+            <div class="frame"><img src="shots/search-2.png" alt="AI search with example queries to try" loading="lazy"></div>
+            <div class="frame"><img src="shots/search-3.png" alt="Results for a natural language query, filters applied" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>Agent workflows for three engineering teams</h3><span class="yr">2026</span></div>
+          <p>I set up the agentic development workflow the Bayut, dubizzle and OLX iOS teams now use, then wrote the conventions that keep agent written code consistent with everything around it and onboarded engineers outside my own team onto it.</p>
+          <p>The point was never the tooling. It was that three teams stopped spending their days on mechanical work.</p>
+          <div class="tags"><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">CodeGraph</span><span class="tag">GitHub Actions</span></div>
+          <dl class="spec">
+            <div><dt>Built</dt><dd>Context files, custom slash commands, skills, subagents, hooks</dd></div>
+            <div><dt>Index</dt><dd>CodeGraph over a two year old codebase so agents can navigate it</dd></div>
+            <div><dt>In CI</dt><dd>Agent driven refactors and first pass review on pull requests</dd></div>
+            <div><dt>Applied to</dt><dd>Model migrations, localization sweeps, dependency fixes</dd></div>
+            <div><dt>Adoption</dt><dd>Three product teams, plus engineers outside iOS</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>TruBroker&trade; Stories</h3><span class="yr">2025 &ndash; 2026</span></div>
+          <p>Short form agent stories inside the Bayut app. Around a hundred commits across share flows and the A/B test behind them, deeplink entry straight into a specific story, onboarding suppression, shimmer and blur overlay states, and playback that pauses the moment an overlay appears.</p>
+          <div class="tags"><span class="tag">UIKit</span><span class="tag">VIP</span><span class="tag">deeplinks</span><span class="tag">A/B testing</span></div>
+          <dl class="spec">
+            <div><dt>Scope</dt><dd>104 commits, 2025 to 2026</dd></div>
+            <div><dt>Share</dt><dd>Share flow plus the experiment that measured it</dd></div>
+            <div><dt>Entry</dt><dd>Deeplink into a specific story and snap, onboarding suppressed</dd></div>
+            <div><dt>States</dt><dd>Shimmer, blur overlay, story unavailable, no stories fallback</dd></div>
+            <div><dt>Playback</dt><dd>Pauses when an overlay is presented, resumes cleanly</dd></div>
+          </dl>
+          <div class="shots">
+            <div class="frame"><img src="shots/stories-1.png" alt="Stories rail above the property listings" loading="lazy"></div>
+            <div class="frame"><img src="shots/stories-2.png" alt="Full screen story player with the property card" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>TruEstimate&trade; Portfolio</h3><span class="yr">2025</span></div>
+          <p>I led this one. A product that lets owners track what their properties are worth over time, appreciation and market performance included.</p>
+          <p>Built as a self contained Swift package that compiles and runs without the app around it, around a shared chart that stays readable when the data is patchy, single point or missing entirely, which is what property data usually is.</p>
+          <div class="tags"><span class="tag">Swift Package Manager</span><span class="tag">DGCharts</span><span class="tag">async/await</span><span class="tag">protocol host interface</span></div>
+          <dl class="spec">
+            <div><dt>Packaging</dt><dd>Independently buildable package, screens, strings and assets moved out of the app target</dd></div>
+            <div><dt>Interface</dt><dd>Host contract expressed as protocols, no dependency back on the app</dd></div>
+            <div><dt>Charting</dt><dd>Normalized presentation model rather than raw API shapes</dd></div>
+            <div><dt>Edge cases</dt><dd>Sparse series, single data points, entries with no value at all</dd></div>
+            <div><dt>Copy</dt><dd>Add to portfolio outcomes modelled so product could change messaging without a release</dd></div>
+          </dl>
+          <div class="shots">
+            <div class="frame"><img src="shots/portfolio-1.png" alt="Portfolio value over time across 40 properties" loading="lazy"></div>
+            <div class="frame"><img src="shots/portfolio-2.png" alt="Single property valuation with its history" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>Performance and codebase health</h3><span class="yr">2025 &ndash; 2026</span></div>
+          <p>Cut app freezes 23 percent and dropped frames 31 percent at the 90th percentile in a single release, working from Instruments traces and App Store Connect metrics.</p>
+          <p>Peak memory went up 88 percent in the same release, partly from caching that moved work off the main thread. A performance number without its counter metric is not a real result.</p>
+          <div class="tags"><span class="tag">Instruments</span><span class="tag">App Store Connect</span><span class="tag">SPM modules</span><span class="tag">async/await</span></div>
+          <dl class="spec">
+            <div><dt>Hangs</dt><dd>71.2 &rarr; 54.6 seconds per hour, p90</dd></div>
+            <div><dt>Hitches</dt><dd>3.6 &rarr; 2.5 ms per second scrolled, p90</dd></div>
+            <div><dt>Regressed</dt><dd>Peak memory +88%, launch time +9.9%</dd></div>
+            <div><dt>Structure</dt><dd>Legacy UIKit app split into SPM modules with protocol boundaries</dd></div>
+            <div><dt>Concurrency</dt><dd>Callback and delegate networking moved to async/await, removing a class of retain cycles</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>Bayut App Clip</h3><span class="yr">2024</span></div>
+          <p>Instant property browsing without installing the app, held under Apple&rsquo;s uncompressed size budget through dependency pruning, asset thinning and compiler optimisation settings.</p>
+          <div class="tags"><span class="tag">App Clips</span><span class="tag">Algolia</span><span class="tag">Firebase</span><span class="tag">size budget</span></div>
+          <dl class="spec">
+            <div><dt>Constraint</dt><dd>Apple&rsquo;s uncompressed App Clip size limit</dd></div>
+            <div><dt>Method</dt><dd>Dependency pruning, asset thinning, compiler optimisation flags</dd></div>
+            <div><dt>Inside</dt><dd>Algolia backed search, Firebase events, Ovation lead capture</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="slabel">Side projects</span>
+      <div>
+        <h2>Things I build on my own time</h2>
+        <p class="snote">Personal iOS work, at various stages of finished.</p>
+      </div>
+    </div>
+    <div class="mini">
+      <a class="m rv" href="https://github.com/zainjm/Eventistan"><h4>Eventistan</h4><p>Event discovery app for Pakistan. The biggest of these by a distance: its own UI toolkit, theming layer, dependency container and flow based navigation.</p><span class="mt">Swift &middot; UIKit &middot; 123 files &middot; on GitHub</span></a>
+      <div class="m rv"><h4>Cairn</h4><p>A vape quitting tracker whose hero number cannot decrease and which never asks you to check in. An unlogged day is a free day. In design and build.</p><span class="mt">Swift &middot; widgets, Live Activity, App Intents</span></div>
+      <a class="m rv" href="https://github.com/zainjm/Convertible"><h4>Convertible</h4><p>Image format converter with a subscription paywall, built end to end from picker to purchase.</p><span class="mt">Swift &middot; UIKit &middot; StoreKit paywall &middot; on GitHub</span></a>
+      <div class="m rv"><h4>Lexi</h4><p>Vocabulary app with a premium tier and a service layer behind a tab based interface.</p><span class="mt">Swift &middot; UIKit</span></div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="slabel">Writing</span>
+      <div>
+        <h2>I also write about this stuff</h2>
+        <p class="snote">Top Rated on Upwork with a 100 percent job success score. Over 2,000 articles, landing pages and guides edited and optimised across 36 contracts, mostly SaaS and AI. Content Team Lead at Akkio, where I owned the calendar, briefs and publishing and managed a team of 10 writers.</p>
+      </div>
+    </div>
+    <div class="wlist rv">
+      <a class="w" href="https://www.chitika.com/knowledge-graphs-in-rag/"><span class="t">Knowledge graphs in RAG</span><span class="src">chitika.com</span><span class="arw">&#8599;</span></a>
+      <a class="w" href="https://www.chitika.com/document-storage-strategies-rag/"><span class="t">Document storage strategies for RAG</span><span class="src">chitika.com</span><span class="arw">&#8599;</span></a>
+      <a class="w" href="https://www.akkio.com/post/best-ai-for-data-analysis-our-top-picks"><span class="t">Best AI for data analysis</span><span class="src">akkio.com</span><span class="arw">&#8599;</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="shead rv"><span class="slabel">Toolkit</span><div><h2>What I work with</h2></div></div>
+    <div class="skills">
+      <div class="srow rv"><div class="k">iOS</div><div class="chips">
+        <span class="chip">Swift</span><span class="chip">UIKit</span><span class="chip">SwiftUI</span><span class="chip">Swift Package Manager</span><span class="chip">async/await</span><span class="chip">Core Data</span><span class="chip">Auto Layout</span><span class="chip">App Clips</span><span class="chip">XCTest</span><span class="chip">Instruments</span><span class="chip">RTL and localization</span>
+      </div></div>
+      <div class="srow rv"><div class="k">AI</div><div class="chips">
+        <span class="chip">OpenAI API</span><span class="chip">tool calling</span><span class="chip">prompt and schema design</span><span class="chip">output validation</span><span class="chip">Claude Code</span><span class="chip">MCP</span><span class="chip">subagents and hooks</span><span class="chip">CodeGraph</span>
+      </div></div>
+      <div class="srow rv"><div class="k">Architecture</div><div class="chips">
+        <span class="chip">VIP</span><span class="chip">MVVM</span><span class="chip">Clean Architecture</span><span class="chip">dependency injection</span><span class="chip">modularization</span><span class="chip">Swinject</span>
+      </div></div>
+      <div class="srow rv"><div class="k">Platform</div><div class="chips">
+        <span class="chip">Xcode Cloud</span><span class="chip">GitHub Actions</span><span class="chip">TestFlight</span><span class="chip">App Store Connect</span><span class="chip">Firebase</span><span class="chip">Crashlytics</span><span class="chip">Algolia</span><span class="chip">Elasticsearch</span><span class="chip">MoEngage</span><span class="chip">SQL</span>
+      </div></div>
+      <div class="srow rv"><div class="k">Languages</div><div class="chips">
+        <span class="chip">English</span><span class="chip">Urdu</span><span class="chip">French, basic</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid rv">
+      <div>
+        <h2 style="max-width:16ch">Open to what is next.</h2>
+      </div>
+      <div class="cta" style="animation:none;opacity:1">
+        <a class="btn pri" href="mailto:zainnajam2424@gmail.com">zainnajam2424@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/zainnajamkhan/">LinkedIn</a>
+        <a class="btn" href="https://github.com/zainjm">GitHub</a>
+      </div>
+    </div>
+    <p class="fnote">Commit and review figures pulled from git and the GitHub API in August 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  if(saved)root.setAttribute('data-theme',saved);
+  document.getElementById('tgl').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||
+      (!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    var next=dark?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+
+  var bar=document.getElementById('bar'), scrollTimer;
+  addEventListener('scroll',function(){
+    bar.classList.toggle('stuck',scrollY>8);
+    root.classList.add('scrolling');
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(function(){root.classList.remove('scrolling')},140);
+  },{passive:true});
+
+  // Real commit history, Aug 2024 to Aug 2026.
+  var DATA=[6,10,93,22,0,0,0,0,35,105,92,188,164,150,134,48,113,94,140,84,105,91,93,141,18];
+  var MONTHS=['Aug 2024','Sep 2024','Oct 2024','Nov 2024','Dec 2024','Jan 2025','Feb 2025','Mar 2025','Apr 2025','May 2025','Jun 2025','Jul 2025','Aug 2025','Sep 2025','Oct 2025','Nov 2025','Dec 2025','Jan 2026','Feb 2026','Mar 2026','Apr 2026','May 2026','Jun 2026','Jul 2026','Aug 2026'];
+  var grid=document.getElementById('grid'), max=Math.max.apply(null,DATA), i=0;
+  DATA.forEach(function(v,col){
+    // Each month is one column of 7 cells; fill from the bottom in proportion to volume.
+    var filled=v>0?Math.max(1,Math.round((v/max)*7)):0;
+    for(var row=0;row<7;row++){
+      var c=document.createElement('span');
+      c.className='cell';
+      var on=row>=(7-filled);            // grow upward from the baseline
+      if(on){
+        var depth=(row-(7-filled)+1)/filled;   // brighter towards the base
+        c.style.background='color-mix(in srgb, var(--accent) '+Math.round(45+depth*55)+'%, transparent)';
+      }
+      c.title=MONTHS[col]+': '+v+' commits';
+      c.style.animationDelay=(col*26+(6-row)*10)+'ms';
+      grid.appendChild(c);
+    }
+  });
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el,n){
+    el.style.transitionDelay=(Math.min(n,6)*55)+'ms'; io.observe(el);
+  });
+
+  // Fire the commit grid once it scrolls into view.
+  var gio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        grid.querySelectorAll('.cell').forEach(function(c){c.classList.add('on')});
+        gio.disconnect();
+      }
+    });
+  },{threshold:.15});
+  gio.observe(grid);
+
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target, target=+el.dataset.count, suf=el.dataset.suffix||'';
+      cio.unobserve(el);
+      if(reduce){el.textContent=target.toLocaleString()+suf;return}
+      var t0=performance.now(), dur=1150;
+      (function step(now){
+        var p=Math.min((now-t0)/dur,1), e2=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e2).toLocaleString()+suf;
+        if(p<1)requestAnimationFrame(step);
+      })(t0);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+
+  // Failsafe: nothing on this page may stay invisible because a script stalled.
+  setTimeout(function(){
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){el.classList.add('in')});
+    grid.querySelectorAll('.cell:not(.on)').forEach(function(c){c.classList.add('on')});
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      if(el.textContent==='0')el.textContent=(+el.dataset.count).toLocaleString()+(el.dataset.suffix||'');
+    });
+  },2600);
+})();
+</script>
+</body>
+</html>
