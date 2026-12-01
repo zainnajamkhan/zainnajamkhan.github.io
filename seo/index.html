@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zain Najam Khan — Ecommerce SEO Specialist</title>
+<meta name="description" content="Ecommerce and B2B SEO: Shopify URL restructures, site audits, keyword research and AEO, from a specialist who also spent two years as a software engineer.">
+<meta property="og:title" content="Zain Najam Khan — Ecommerce SEO Specialist">
+<meta property="og:description" content="Ecommerce and B2B SEO: Shopify URL restructures, site audits, keyword research and AEO.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://zainnajamkhan.github.io/seo/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌘</text></svg>">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f6f6f4;
+  --surface:#ffffff;
+  --ink:#0d0f12;
+  --ink-2:#3c4149;
+  --muted:#71757c;
+  --faint:#a4a8ae;
+  --hairline:#e2e2de;
+  --accent:#2a78d6;
+  --accent-soft:rgba(42,120,214,.10);
+  --grid-empty:#e6e6e2;
+  --shadow:0 1px 2px rgba(13,15,18,.04),0 8px 24px rgba(13,15,18,.06);
+  --shadow-lift:0 2px 4px rgba(13,15,18,.06),0 18px 48px rgba(13,15,18,.12);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --edge:clamp(20px,5vw,64px);
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --paper:#0a0b0d;
+    --surface:#131519;
+    --ink:#f4f5f7;
+    --ink-2:#c2c6cd;
+    --muted:#8b9099;
+    --faint:#5d626a;
+    --hairline:#22252a;
+    --accent:#4a95ea;
+    --accent-soft:rgba(74,149,234,.14);
+    --grid-empty:#1c1f24;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    --shadow-lift:0 2px 4px rgba(0,0,0,.5),0 18px 48px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0a0b0d; --surface:#131519; --ink:#f4f5f7; --ink-2:#c2c6cd;
+  --muted:#8b9099; --faint:#5d626a; --hairline:#22252a;
+  --accent:#4a95ea; --accent-soft:rgba(74,149,234,.14); --grid-empty:#1c1f24;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  --shadow-lift:0 2px 4px rgba(0,0,0,.5),0 18px 48px rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--edge)}
+
+/* ── top bar ─────────────────────────────────────────── */
+.bar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  background:color-mix(in srgb,var(--paper) 82%,transparent);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+.bar.stuck{border-bottom-color:var(--hairline)}
+/* While the page is moving, cards must not react to the pointer passing over
+   them. Expanding a spec sheet mid scroll shifts everything below it. */
+.scrolling .card{pointer-events:none}
+.bar-in{display:flex;align-items:center;gap:20px;height:58px}
+.mark{font-family:var(--mono);font-size:13px;letter-spacing:.06em;font-weight:600;margin-right:auto}
+.bar nav{display:flex;gap:22px}
+.bar nav a{
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.bar nav a:hover{color:var(--ink)}
+@media(max-width:720px){.bar nav{display:none}}
+.tgl{
+  width:34px;height:34px;border-radius:9px;border:1px solid var(--hairline);
+  background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;
+  transition:color .2s,border-color .2s,transform .2s;
+}
+.tgl:hover{color:var(--ink);border-color:var(--faint)}
+.tgl:active{transform:scale(.94)}
+.tgl svg{width:15px;height:15px}
+:root:not([data-theme="dark"]) .moon{display:none}
+:root[data-theme="dark"] .sun{display:none}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])) .sun{display:none}
+  :root:where(:not([data-theme="light"])) .moon{display:block}
+}
+
+/* ── hero ────────────────────────────────────────────── */
+.hero{padding:clamp(56px,11vw,124px) 0 clamp(40px,6vw,64px)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:26px;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:#25a55b;box-shadow:0 0 0 3px rgba(37,165,91,.16)}
+h1{
+  font-size:clamp(2.9rem,9.2vw,6.6rem);line-height:.92;letter-spacing:-.045em;
+  font-weight:800;margin:0 0 26px;
+}
+h1 .ln{display:block;overflow:hidden}
+h1 .ln span{display:block;transform:translateY(105%);animation:rise .95s cubic-bezier(.16,1,.3,1) forwards}
+h1 .ln:nth-child(2) span{animation-delay:.09s}
+@keyframes rise{to{transform:translateY(0)}}
+.lede{
+  font-size:clamp(1.06rem,2.1vw,1.32rem);line-height:1.5;color:var(--ink-2);
+  max-width:60ch;margin:0 0 34px;opacity:0;animation:fade .8s .34s ease forwards;
+}
+.lede b{color:var(--ink);font-weight:600}
+@keyframes fade{to{opacity:1}}
+.cta{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:fade .8s .46s ease forwards}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border-radius:11px;
+  font-size:14px;font-weight:550;text-decoration:none;border:1px solid var(--hairline);
+  background:var(--surface);box-shadow:var(--shadow);
+  transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s,border-color .18s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:var(--faint)}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn svg{width:15px;height:15px;opacity:.75}
+
+/* ── commit grid ─────────────────────────────────────── */
+.commits{margin-top:clamp(44px,7vw,76px)}
+.cap{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;flex-wrap:wrap;
+}
+.grid{
+  display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);
+  gap:3px;height:132px;overflow-x:auto;padding-bottom:4px;
+}
+.cell{width:11px;border-radius:2.5px;background:var(--grid-empty);transform-origin:center}
+.js .cell{transform:scale(0)}
+.cell.on{animation:pop .5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes pop{to{transform:scale(1)}}
+.axis{
+  display:flex;justify-content:space-between;font-family:var(--mono);
+  font-size:10.5px;color:var(--faint);margin-top:9px;
+}
+
+/* ── sections ────────────────────────────────────────── */
+section{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--hairline)}
+.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(28px,4vw,46px);flex-wrap:wrap}
+.slabel{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);white-space:nowrap;
+}
+h2{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:0}
+.snote{font-size:15px;color:var(--muted);margin:10px 0 0;max-width:62ch}
+
+/* ── stats ───────────────────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:14px;overflow:hidden}
+.stat{background:var(--surface);padding:22px 20px}
+.stat .n{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:750;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13.5px;color:var(--ink-2);margin-top:7px}
+.stat .s{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:3px}
+.perf{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.pcard{border:1px solid var(--hairline);border-radius:14px;padding:20px;background:var(--surface)}
+.pcard .d{display:flex;align-items:baseline;gap:9px}
+.pcard .pct{font-size:1.9rem;font-weight:750;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.pcard .lbl{font-size:14px;color:var(--ink-2)}
+.pcard .rng{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+
+/* ── work cards ──────────────────────────────────────── */
+.cards{display:grid;gap:16px}
+.card{
+  position:relative;border:1px solid var(--hairline);border-radius:16px;background:var(--surface);
+  overflow:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--faint)}
+.card-in{padding:clamp(22px,3vw,32px)}
+.ctop{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.card h3{font-size:clamp(1.14rem,2.2vw,1.42rem);letter-spacing:-.022em;font-weight:680;margin:0}
+.yr{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.card p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:68ch}
+.card p + p{margin-top:11px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:4px 9px;border-radius:6px;
+  background:var(--accent-soft);color:var(--accent);
+}
+.spec{
+  margin-top:16px;border-top:1px solid var(--hairline);padding-top:14px;
+  display:grid;gap:7px;
+  max-height:0;opacity:0;overflow:hidden;padding-top:0;border-top-color:transparent;
+  transition:max-height .42s cubic-bezier(.16,1,.3,1),opacity .3s,padding-top .42s;
+}
+.card:hover .spec,.card:focus-within .spec{max-height:340px;opacity:1;padding-top:14px;border-top-color:var(--hairline)}
+@media(hover:none){.spec{max-height:340px;opacity:1;padding-top:14px;border-top-color:var(--hairline)}}
+.spec div{display:flex;gap:12px;font-family:var(--mono);font-size:12px;line-height:1.5}
+.spec dt{color:var(--faint);min-width:96px;flex-shrink:0}
+.spec dd{margin:0;color:var(--ink-2)}
+
+/* screenshot slots — phone shaped, drop one to three per card */
+.shots{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.frame{
+  flex:0 1 172px;aspect-ratio:9/19.5;max-height:380px;
+  border:1px dashed var(--hairline);border-radius:18px;background:var(--paper);
+  display:grid;place-items:center;padding:12px;overflow:hidden;
+  font-family:var(--mono);font-size:10.5px;color:var(--faint);text-align:center;line-height:1.5;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s;
+}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.card:hover .frame{border-color:var(--faint)}
+.card:hover .frame:nth-child(1){transform:translateY(-3px)}
+.card:hover .frame:nth-child(2){transform:translateY(-3px);transition-delay:.04s}
+.card:hover .frame:nth-child(3){transform:translateY(-3px);transition-delay:.08s}
+.frame.wide{flex:1 1 100%;aspect-ratio:16/9;max-height:340px;border-radius:12px}
+.frame.wide img{border-radius:11px}
+
+/* ── lists ───────────────────────────────────────────── */
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px}
+.m{display:block;text-decoration:none;border:1px solid var(--hairline);border-radius:14px;padding:20px;background:var(--surface);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.m:hover{transform:translateY(-2px);border-color:var(--faint)}
+.m h4{margin:0 0 6px;font-size:16px;font-weight:650;letter-spacing:-.015em}
+.m p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.m .mt{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:11px;display:block}
+
+.wlist{display:grid;gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:14px;overflow:hidden}
+.w{
+  background:var(--surface);padding:18px 20px;display:flex;gap:16px;align-items:baseline;
+  text-decoration:none;transition:background .2s;flex-wrap:wrap;
+}
+.w:hover{background:var(--accent-soft)}
+.w .t{font-weight:560;font-size:15.5px;flex:1;min-width:220px}
+.w .src{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.w .arw{color:var(--faint);font-size:13px;transition:transform .2s}
+.w:hover .arw{transform:translate(3px,-3px);color:var(--accent)}
+
+.skills{display:grid;gap:20px}
+.srow{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+@media(max-width:640px){.srow{grid-template-columns:1fr;gap:8px}}
+.srow .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:13.5px;padding:5px 11px;border-radius:8px;border:1px solid var(--hairline);background:var(--surface)}
+
+/* ── footer ──────────────────────────────────────────── */
+footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
+.fgrid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:34px}
+
+/* ── reveal ──────────────────────────────────────────── */
+.rv{transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .rv{opacity:0;transform:translateY(18px)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  .rv{opacity:1;transform:none}
+  h1 .ln span{transform:none}
+  .lede,.cta{opacity:1}
+  .cell{transform:scale(1)}
+  html{scroll-behavior:auto}
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../" style="text-decoration:none">ZNK</a>
+    <nav>
+      <a href="#numbers">Results</a>
+      <a href="#work">Work</a>
+      <a href="#ai">AI workflows</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="tgl" id="tgl" aria-label="Toggle colour theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Ecommerce SEO &middot; Istanbul, Turkey (GMT+3)</div>
+    <h1>
+      <span class="ln"><span>Zain Najam</span></span>
+      <span class="ln"><span>Khan</span></span>
+    </h1>
+    <p class="lede">
+      SEO specialist for <b>ecommerce</b> and <b>B2B</b> sites, with four years of keyword research, content and on page work.
+      I restructured a Shopify DTC store&rsquo;s URLs, audit and fix sites myself, and report in GSC, GA4 and Looker Studio.
+      Two years as a software engineer means I work well with developers and build my own AI workflows.
+    </p>
+    <div class="cta">
+      <a class="btn pri" href="mailto:zainnajam2424@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+        Get in touch
+      </a>
+      <a class="btn" href="cv.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg>
+        Download CV
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/zainnajamkhan/">LinkedIn</a>
+      <a class="btn" href="https://www.upwork.com/freelancers/~0129f66915074e37e2">Upwork</a>
+    </div>
+  </div>
+</header>
+
+<section id="numbers">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="slabel">Results</span>
+      <div>
+        <h2>What the work moved</h2>
+        <p class="snote">Numbers from Search Console, site audits and my Upwork record.</p>
+      </div>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><div class="n">3&times;</div><div class="l">Click through rate in two months</div><div class="s">at two different companies</div></div>
+      <div class="stat"><div class="n" data-count="290">0</div><div class="l">Shopify URLs restructured</div><div class="s">every redirect mapped</div></div>
+      <div class="stat"><div class="n">+13%</div><div class="l">Site audit score gain</div><div class="s">from fixes I shipped myself</div></div>
+      <div class="stat"><div class="n" data-count="2000" data-suffix="+">0</div><div class="l">Pages optimized</div><div class="s">articles, landing pages, guides</div></div>
+    </div>
+
+    <div class="perf rv">
+      <div class="pcard">
+        <div class="d"><span class="pct" data-count="99" data-suffix="%">0</span><span class="lbl">AI visibility score</span></div>
+        <div class="rng">B2B website rebuild &middot; answer first pages</div>
+      </div>
+      <div class="pcard">
+        <div class="d"><span class="pct" data-count="36" data-suffix="">0</span><span class="lbl">Upwork contracts</span></div>
+        <div class="rng">Top Rated &middot; 100% job success</div>
+      </div>
+      <div class="pcard">
+        <div class="d"><span class="pct" data-count="10" data-suffix="">0</span><span class="lbl">writers managed</span></div>
+        <div class="rng">calendar, briefs, editing, publishing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="slabel">Work</span>
+      <div>
+        <h2>Where I did it</h2>
+        <p class="snote">Hover any card for the detail.</p>
+      </div>
+    </div>
+
+    <div class="cards">
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>BariSlim, Shopify store restructure</h3><span class="yr">Freelance</span></div>
+          <p>Ran the Shopify store for a US health DTC brand. I restructured about 290 URLs around how buyers actually shop, cleaned up handles and mapped redirects so no old URL broke.</p>
+          <div class="tags"><span class="tag">Shopify</span><span class="tag">site architecture</span><span class="tag">redirects</span><span class="tag">URL handles</span></div>
+          <dl class="spec">
+            <div><dt>Scope</dt><dd>About 290 URLs across the store</dd></div>
+            <div><dt>Structure</dt><dd>Organized around how buyers shop</dd></div>
+            <div><dt>Safety</dt><dd>Every old URL mapped to a redirect</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>Day Translations, website rebuild</h3><span class="yr">2026 &ndash; Present</span></div>
+          <p>Technical Content Manager for SEO and AEO on a US B2B company&rsquo;s site rebuild. I tripled click through rate in two months and took the AI visibility score to 99 percent, with answer first openings and headings rewritten as the questions buyers ask.</p>
+          <p>I found orphan pages and decaying content, then fixed the links and refreshed the pages myself, which lifted the audit score 13 percent.</p>
+          <div class="tags"><span class="tag">AEO</span><span class="tag">site audit</span><span class="tag">internal links</span><span class="tag">page templates</span><span class="tag">dev QA</span></div>
+          <dl class="spec">
+            <div><dt>CTR</dt><dd>Tripled in two months</dd></div>
+            <div><dt>AI visibility</dt><dd>99% score</dd></div>
+            <div><dt>Audit</dt><dd>+13% from orphan link fixes and content refreshes</dd></div>
+            <div><dt>Planning</dt><dd>Sitemap and page template (intent, H1, sections, FAQs, internal links) before writing began</dd></div>
+            <div><dt>Headings</dt><dd>H1s on 16 service pages cut to their primary keyword</dd></div>
+            <div><dt>QA</dt><dd>Every dev page checked for broken links, headings, meta and layout; blog briefs checked for cannibalization</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>BWZ, content and SEO</h3><span class="yr">2023 &ndash; 2024</span></div>
+          <p>Grew organic traffic and click through rate 3&times; in two months, mostly by finding underperforming pages and rewriting them for the right intent. Ran the program end to end with a team of 10 writers.</p>
+          <div class="tags"><span class="tag">content refresh</span><span class="tag">search intent</span><span class="tag">editorial ops</span></div>
+          <dl class="spec">
+            <div><dt>Result</dt><dd>3&times; organic traffic and CTR in two months</dd></div>
+            <div><dt>Method</dt><dd>Underperforming pages rewritten for intent</dd></div>
+            <div><dt>Team</dt><dd>10 writers: calendar, briefs, editing, publishing</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>Freelance SEO editor and content manager</h3><span class="yr">2022 &ndash; Present</span></div>
+          <p>Edited and optimized more than 2,000 articles, landing pages and guides for SaaS, AI, finance and ecommerce clients. Top Rated on Upwork with 100 percent job success across 36 contracts.</p>
+          <div class="tags"><span class="tag">Shopify</span><span class="tag">WordPress</span><span class="tag">Webflow</span><span class="tag">HubSpot</span></div>
+          <dl class="spec">
+            <div><dt>Covers</dt><dd>Keyword research, intent, structure, internal linking, fact checks</dd></div>
+            <div><dt>Publishing</dt><dd>Straight into the CMS, then links, images and metadata checked on the live page</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="card rv" tabindex="0">
+        <div class="card-in">
+          <div class="ctop"><h3>Dubizzle Labs, software engineer</h3><span class="yr">2024 &ndash; 2026</span></div>
+          <p>Two years as an iOS engineer on Bayut and Dubizzle. I ran A/B tests and added the Google Analytics events the analysis depended on, then read the results. That is why I write SEO fixes developers can ship without a second meeting.</p>
+          <div class="tags"><span class="tag">A/B testing</span><span class="tag">Google Analytics</span><span class="tag">Claude Code</span></div>
+          <dl class="spec">
+            <div><dt>Data</dt><dd>Experiment variants plus the tracking events behind them</dd></div>
+            <div><dt>Tooling</dt><dd>Set up the Claude Code workflows the iOS teams used daily</dd></div>
+            <div><dt>More</dt><dd>Engineering portfolio on the <a href="../">main site</a></dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="slabel">AI workflows</span>
+      <div>
+        <h2>Tools I built for my own SEO work</h2>
+        <p class="snote">Built with Claude Code. The AI drafts, I verify before anything ships.</p>
+      </div>
+    </div>
+    <div class="mini">
+      <div class="m rv"><h4>Page QA agent</h4><p>Reads each dev page and real phone and desktop screenshots. Checks keyword, title, meta, headings, alt text and claims, then files each issue with its exact fix as a ClickUp task. I approve every flag and recheck the live page after the developer ships it.</p><span class="mt">Claude Code &middot; ClickUp</span></div>
+      <div class="m rv"><h4>Blog review skill</h4><p>Reviews blog drafts against the keyword brief, cannibalization and primary sources. The AI drafts the notes; I verify every fact it cites.</p><span class="mt">Claude Code</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="slabel">Writing</span>
+      <div>
+        <h2>Published work</h2>
+        <p class="snote">Content Team Lead at Akkio, an AI analytics product, using SurferSEO, Ahrefs and Google Analytics. ML and AI technical writer for Nilg.ai.</p>
+      </div>
+    </div>
+    <div class="wlist rv">
+      <a class="w" href="https://www.akkio.com/post/best-ai-for-data-analysis-our-top-picks"><span class="t">Best AI for data analysis</span><span class="src">akkio.com</span><span class="arw">&#8599;</span></a>
+      <a class="w" href="https://www.chitika.com/knowledge-graphs-in-rag/"><span class="t">Knowledge graphs in RAG</span><span class="src">chitika.com</span><span class="arw">&#8599;</span></a>
+      <a class="w" href="https://www.chitika.com/document-storage-strategies-rag/"><span class="t">Document storage strategies for RAG</span><span class="src">chitika.com</span><span class="arw">&#8599;</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="shead rv"><span class="slabel">Toolkit</span><div><h2>What I work with</h2></div></div>
+    <div class="skills">
+      <div class="srow rv"><div class="k">SEO</div><div class="chips">
+        <span class="chip">keyword research</span><span class="chip">topical mapping</span><span class="chip">site architecture</span><span class="chip">internal links</span><span class="chip">redirects</span><span class="chip">content refreshes</span><span class="chip">cannibalization</span><span class="chip">AEO</span>
+      </div></div>
+      <div class="srow rv"><div class="k">Content &amp; CMS</div><div class="chips">
+        <span class="chip">Shopify</span><span class="chip">WordPress</span><span class="chip">Webflow</span><span class="chip">HubSpot</span><span class="chip">briefs</span><span class="chip">editing</span><span class="chip">content audits</span><span class="chip">broken link checks</span>
+      </div></div>
+      <div class="srow rv"><div class="k">Data &amp; tools</div><div class="chips">
+        <span class="chip">Google Search Console</span><span class="chip">GA4</span><span class="chip">Looker Studio</span><span class="chip">Ahrefs</span><span class="chip">Semrush</span><span class="chip">SurferSEO</span><span class="chip">Screaming Frog</span><span class="chip">ClickUp</span><span class="chip">Claude Code</span>
+      </div></div>
+      <div class="srow rv"><div class="k">Languages</div><div class="chips">
+        <span class="chip">English</span><span class="chip">French, basic</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid rv">
+      <div>
+        <h2 style="max-width:16ch">Open to SEO roles.</h2>
+      </div>
+      <div class="cta" style="animation:none;opacity:1">
+        <a class="btn pri" href="mailto:zainnajam2424@gmail.com">zainnajam2424@gmail.com</a>
+        <a class="btn" href="cv.pdf">Download CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/zainnajamkhan/">LinkedIn</a>
+      </div>
+    </div>
+    <p class="fnote">Engineering work lives on the <a href="../">main site</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, saved=null;
+  try{saved=localStorage.getItem('theme')}catch(e){}
+  if(saved)root.setAttribute('data-theme',saved);
+  document.getElementById('tgl').addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||
+      (!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);
+    var next=dark?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+
+  var bar=document.getElementById('bar'), scrollTimer;
+  addEventListener('scroll',function(){
+    bar.classList.toggle('stuck',scrollY>8);
+    root.classList.add('scrolling');
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(function(){root.classList.remove('scrolling')},140);
+  },{passive:true});
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el,n){
+    el.style.transitionDelay=(Math.min(n,6)*55)+'ms'; io.observe(el);
+  });
+
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target, target=+el.dataset.count, suf=el.dataset.suffix||'';
+      cio.unobserve(el);
+      if(reduce){el.textContent=target.toLocaleString()+suf;return}
+      var t0=performance.now(), dur=1150;
+      (function step(now){
+        var p=Math.min((now-t0)/dur,1), e2=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e2).toLocaleString()+suf;
+        if(p<1)requestAnimationFrame(step);
+      })(t0);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+
+  setTimeout(function(){
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){el.classList.add('in')});
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      if(el.textContent==='0')el.textContent=(+el.dataset.count).toLocaleString()+(el.dataset.suffix||'');
+    });
+  },2600);
+})();
+</script>
+</body>
+</html>
