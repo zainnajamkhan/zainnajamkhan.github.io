@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zain Najam Khan — iOS Engineer</title>
-<meta name="description" content="iOS engineer. Bayut, dubizzle and OLX. Production LLM features, agentic tooling, and making large old codebases fast again.">
+<meta name="description" content="iOS engineer and indie developer. Previously Bayut, dubizzle and OLX. Production LLM features, agentic tooling, and making large old codebases fast again.">
 <meta property="og:title" content="Zain Najam Khan — iOS Engineer">
-<meta property="og:description" content="iOS engineer. Bayut, dubizzle and OLX. Production LLM features, agentic tooling, and making large old codebases fast again.">
+<meta property="og:description" content="iOS engineer and indie developer. Previously Bayut, dubizzle and OLX. Production LLM features, agentic tooling, and making large old codebases fast again.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌘</text></svg>">
 <script>document.documentElement.classList.add("js")</script>
@@ -224,6 +224,16 @@ h2{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.03em;fo
 .frame.wide img{border-radius:11px}
 
 /* ── lists ───────────────────────────────────────────── */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.app{display:flex;gap:16px;align-items:flex-start;text-decoration:none;border:1px solid var(--hairline);border-radius:18px;padding:20px;background:var(--surface);box-shadow:var(--shadow);transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s,border-color .3s}
+.app:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--faint)}
+.app img{width:64px;height:64px;border-radius:15px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.app:hover img{transform:scale(1.06) rotate(-3deg)}
+.app h4{margin:0;font-size:17px;font-weight:650;letter-spacing:-.015em}
+.app .kind{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--accent);margin:2px 0 8px}
+.app p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.app .mt{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:11px;display:block}
+.sub{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:44px 0 14px}
 .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px}
 .m{display:block;text-decoration:none;border:1px solid var(--hairline);border-radius:14px;padding:20px;background:var(--surface);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
 .m:hover{transform:translateY(-2px);border-color:var(--faint)}
@@ -296,9 +306,10 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
       <span class="ln"><span>Khan</span></span>
     </h1>
     <p class="lede">
-      iOS engineer on <b>Bayut</b>, <b>dubizzle</b> and <b>OLX</b>, marketplace apps used across the UAE and Pakistan.
-      I ship production LLM features, build the agent tooling my teams work with, and spend most of my time
-      making a large old codebase faster and easier to change.
+      iOS engineer and indie developer, with <b>five apps live on the App Store</b> and three more in review.
+      Previously on <b>Bayut</b>, <b>dubizzle</b> and <b>OLX</b>, marketplace apps used across the UAE and Pakistan,
+      where I shipped production LLM features, built the agent tooling three teams worked with, and made
+      a large old codebase faster and easier to change.
     </p>
     <div class="cta">
       <a class="btn pri" href="mailto:zainnajam2424@gmail.com">
@@ -309,7 +320,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M3 17v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/></svg>
         Download CV
       </a>
-      <a class="btn" href="https://github.com/zainjm">GitHub</a>
+      <a class="btn" href="https://github.com/zainnajamkhan">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/zainnajamkhan/">LinkedIn</a>
       <a class="btn" href="https://www.upwork.com/freelancers/~0129f66915074e37e2">Upwork</a>
     </div>
@@ -365,7 +376,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
       <span class="slabel">Work</span>
       <div>
         <h2>What I have built</h2>
-        <p class="snote">At Dubizzle Labs, where I am a Software Engineer II. Hover any card for the technical detail.</p>
+        <p class="snote">At Dubizzle Labs, where I was a Software Engineer II. Hover any card for the technical detail.</p>
       </div>
     </div>
 
@@ -377,7 +388,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
           <p>Search that understands plain English. Type <em>&ldquo;two bedrooms near the marina under 100k, 30 minutes from DIFC&rdquo;</em> and it becomes a real filtered search, commute area included.</p>
           <p>Property search normally means working down a wall of dropdowns, sliders and toggles, and most people give up somewhere in the middle of it. One sentence replaces the whole thing. It is also the use of AI in a consumer app that I find most convincing, because it takes work away rather than adding a novelty on top.</p>
           <p>I wrote the instructions the model works from and designed the tool schema it has to answer through, so every argument is typed and every option is a value the app already recognises. Then I built the layer that validates the answer before the app acts on it, because a wrong answer here does not look broken, it looks like a working search showing the wrong results.</p>
-          <div class="tags"><span class="tag">OpenAI API</span><span class="tag">tool calling</span><span class="tag">structured output</span><span class="tag">VIP</span><span class="tag">Algolia</span></div>
+          <div class="tags"><span class="kind">OpenAI API</span><span class="kind">tool calling</span><span class="kind">structured output</span><span class="kind">VIP</span><span class="kind">Algolia</span></div>
           <dl class="spec">
             <div><dt>Model</dt><dd>OpenAI Realtime model, called through the API</dd></div>
             <div><dt>Contract</dt><dd>Tool schema types every argument, enums list allowed values</dd></div>
@@ -400,9 +411,9 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
       <article class="card rv" tabindex="0">
         <div class="card-in">
           <div class="ctop"><h3>Agent workflows for three engineering teams</h3><span class="yr">2026</span></div>
-          <p>I set up the agentic development workflow the Bayut, dubizzle and OLX iOS teams now use, then wrote the conventions that keep agent written code consistent with everything around it and onboarded engineers outside my own team onto it.</p>
+          <p>I set up the agentic development workflow the Bayut, dubizzle and OLX iOS teams adopted, then wrote the conventions that keep agent written code consistent with everything around it and onboarded engineers outside my own team onto it.</p>
           <p>The point was never the tooling. It was that three teams stopped spending their days on mechanical work.</p>
-          <div class="tags"><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">CodeGraph</span><span class="tag">GitHub Actions</span></div>
+          <div class="tags"><span class="kind">Claude Code</span><span class="kind">MCP</span><span class="kind">CodeGraph</span><span class="kind">GitHub Actions</span></div>
           <dl class="spec">
             <div><dt>Built</dt><dd>Context files, custom slash commands, skills, subagents, hooks</dd></div>
             <div><dt>Index</dt><dd>CodeGraph over a two year old codebase so agents can navigate it</dd></div>
@@ -417,7 +428,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
         <div class="card-in">
           <div class="ctop"><h3>TruBroker&trade; Stories</h3><span class="yr">2025 &ndash; 2026</span></div>
           <p>Short form agent stories inside the Bayut app. Around a hundred commits across share flows and the A/B test behind them, deeplink entry straight into a specific story, onboarding suppression, shimmer and blur overlay states, and playback that pauses the moment an overlay appears.</p>
-          <div class="tags"><span class="tag">UIKit</span><span class="tag">VIP</span><span class="tag">deeplinks</span><span class="tag">A/B testing</span></div>
+          <div class="tags"><span class="kind">UIKit</span><span class="kind">VIP</span><span class="kind">deeplinks</span><span class="kind">A/B testing</span></div>
           <dl class="spec">
             <div><dt>Scope</dt><dd>104 commits, 2025 to 2026</dd></div>
             <div><dt>Share</dt><dd>Share flow plus the experiment that measured it</dd></div>
@@ -437,7 +448,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
           <div class="ctop"><h3>TruEstimate&trade; Portfolio</h3><span class="yr">2025</span></div>
           <p>I led this one. A product that lets owners track what their properties are worth over time, appreciation and market performance included.</p>
           <p>Built as a self contained Swift package that compiles and runs without the app around it, around a shared chart that stays readable when the data is patchy, single point or missing entirely, which is what property data usually is.</p>
-          <div class="tags"><span class="tag">Swift Package Manager</span><span class="tag">DGCharts</span><span class="tag">async/await</span><span class="tag">protocol host interface</span></div>
+          <div class="tags"><span class="kind">Swift Package Manager</span><span class="kind">DGCharts</span><span class="kind">async/await</span><span class="kind">protocol host interface</span></div>
           <dl class="spec">
             <div><dt>Packaging</dt><dd>Independently buildable package, screens, strings and assets moved out of the app target</dd></div>
             <div><dt>Interface</dt><dd>Host contract expressed as protocols, no dependency back on the app</dd></div>
@@ -457,7 +468,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
           <div class="ctop"><h3>Performance and codebase health</h3><span class="yr">2025 &ndash; 2026</span></div>
           <p>Cut app freezes 23 percent and dropped frames 31 percent at the 90th percentile in a single release, working from Instruments traces and App Store Connect metrics.</p>
           <p>Peak memory went up 88 percent in the same release, partly from caching that moved work off the main thread. A performance number without its counter metric is not a real result.</p>
-          <div class="tags"><span class="tag">Instruments</span><span class="tag">App Store Connect</span><span class="tag">SPM modules</span><span class="tag">async/await</span></div>
+          <div class="tags"><span class="kind">Instruments</span><span class="kind">App Store Connect</span><span class="kind">SPM modules</span><span class="kind">async/await</span></div>
           <dl class="spec">
             <div><dt>Hangs</dt><dd>71.2 &rarr; 54.6 seconds per hour, p90</dd></div>
             <div><dt>Hitches</dt><dd>3.6 &rarr; 2.5 ms per second scrolled, p90</dd></div>
@@ -472,7 +483,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
         <div class="card-in">
           <div class="ctop"><h3>Bayut App Clip</h3><span class="yr">2024</span></div>
           <p>Instant property browsing without installing the app, held under Apple&rsquo;s uncompressed size budget through dependency pruning, asset thinning and compiler optimisation settings.</p>
-          <div class="tags"><span class="tag">App Clips</span><span class="tag">Algolia</span><span class="tag">Firebase</span><span class="tag">size budget</span></div>
+          <div class="tags"><span class="kind">App Clips</span><span class="kind">Algolia</span><span class="kind">Firebase</span><span class="kind">size budget</span></div>
           <dl class="spec">
             <div><dt>Constraint</dt><dd>Apple&rsquo;s uncompressed App Clip size limit</dd></div>
             <div><dt>Method</dt><dd>Dependency pruning, asset thinning, compiler optimisation flags</dd></div>
@@ -488,18 +499,24 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
 <section id="projects">
   <div class="wrap">
     <div class="shead rv">
-      <span class="slabel">Side projects</span>
+      <span class="slabel">Indie apps</span>
       <div>
-        <h2>Things I build on my own time</h2>
-        <p class="snote">Personal iOS work, at various stages of finished.</p>
+        <h2>Apps I ship on my own time</h2>
+        <p class="snote">Designed, built and released solo. Five live on the App Store, three more in App Review.</p>
       </div>
     </div>
+    <div class="apps">
+      <a class="app rv" href="https://apps.apple.com/app/id6829249658"><img src="apps/pip.png" alt="Pip app icon" width="64" height="64" loading="lazy"><div><h4>Pip</h4><span class="kind">Screen Time pet and blocker</span><p>A tiny pet that grows from the time you spend away from your phone. Doomscroll and it gets foggy; take a break and it bounces back.</p><span class="mt">Screen Time API &middot; SwiftUI &middot; App Store &#8599;</span></div></a>
+      <a class="app rv" href="https://apps.apple.com/app/id6840986383"><img src="apps/wideawake.png" alt="Wide Awake app icon" width="64" height="64" loading="lazy"><div><h4>Wide Awake</h4><span class="kind">Loud alarm clock</span><p>An alarm you can&rsquo;t sleep through. It rings through silent mode and keeps coming back until you finish a wake-up mission.</p><span class="mt">AlarmKit &middot; SwiftUI &middot; App Store &#8599;</span></div></a>
+      <a class="app rv" href="https://apps.apple.com/app/id6836490162"><img src="apps/imsak.png" alt="Imsak app icon" width="64" height="64" loading="lazy"><div><h4>Imsak</h4><span class="kind">Quran app blocker</span><p>Locks the app that steals your time until you read your next page of the Quran. Read today&rsquo;s pages and your apps open until midnight.</p><span class="mt">Screen Time API &middot; SwiftUI &middot; App Store &#8599;</span></div></a>
+      <a class="app rv" href="https://apps.apple.com/app/id6826886983"><img src="apps/nicfree.png" alt="NicFree app icon" width="64" height="64" loading="lazy"><div><h4>NicFree</h4><span class="kind">Quit vapes and pouches</span><p>Counts free days instead of a streak, so a slip never sends you back to zero. No guilt trip, no daily check-ins.</p><span class="mt">Widgets &middot; Live Activity &middot; App Store &#8599;</span></div></a>
+      <a class="app rv" href="https://apps.apple.com/app/id6839285980"><img src="apps/tabs.png" alt="Tabs app icon" width="64" height="64" loading="lazy"><div><h4>Tabs</h4><span class="kind">Migraine and pill tracker</span><p>Log headache medicine in two taps and see how many days a month you take it, before overuse becomes a problem.</p><span class="mt">SwiftUI &middot; App Store &#8599;</span></div></a>
+    </div>
+    <h3 class="sub rv">Earlier</h3>
     <div class="mini">
       <a class="m rv" href="https://github.com/zainjm/Eventistan"><h4>Eventistan</h4><p>Event discovery app for Pakistan. The biggest of these by a distance: its own UI toolkit, theming layer, dependency container and flow based navigation.</p><span class="mt">Swift &middot; UIKit &middot; 123 files &middot; on GitHub</span></a>
-      <div class="m rv"><h4>Cairn</h4><p>A vape quitting tracker whose hero number cannot decrease and which never asks you to check in. An unlogged day is a free day. In design and build.</p><span class="mt">Swift &middot; widgets, Live Activity, App Intents</span></div>
       <a class="m rv" href="https://github.com/zainjm/Convertible"><h4>Convertible</h4><p>Image format converter with a subscription paywall, built end to end from picker to purchase.</p><span class="mt">Swift &middot; UIKit &middot; StoreKit paywall &middot; on GitHub</span></a>
       <div class="m rv"><h4>Lexi</h4><p>Vocabulary app with a premium tier and a service layer behind a tab based interface.</p><span class="mt">Swift &middot; UIKit</span></div>
-      
     </div>
   </div>
 </section>
@@ -553,7 +570,7 @@ footer{border-top:1px solid var(--hairline);padding:clamp(48px,7vw,80px) 0 60px}
       <div class="cta" style="animation:none;opacity:1">
         <a class="btn pri" href="mailto:zainnajam2424@gmail.com">zainnajam2424@gmail.com</a>
         <a class="btn" href="https://www.linkedin.com/in/zainnajamkhan/">LinkedIn</a>
-        <a class="btn" href="https://github.com/zainjm">GitHub</a>
+        <a class="btn" href="https://github.com/zainnajamkhan">GitHub</a>
       </div>
     </div>
     <p class="fnote">Commit and review figures pulled from git and the GitHub API in August 2026.</p>
