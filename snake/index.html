@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eat my commits — Zain Najam Khan</title>
+<meta name="description" content="Steer a snake with your cursor and eat a year of my GitHub contributions.">
+<style>
+:root{color-scheme:dark;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0a0b0d;color:#f4f5f7;font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+header,footer{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px clamp(20px,4vw,48px)}
+h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.02em;margin:0}
+#score{font-size:18px;color:#a9b0ba;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
+#over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0a0b0dcc;text-align:center;padding:20px}
+#over[hidden]{display:none}
+#over p{font-size:clamp(24px,4vw,40px);font-weight:700;letter-spacing:-.02em;margin:0}
+button{font:600 17px var(--sans);color:#0a0b0d;background:#7fb6ff;border:0;border-radius:999px;padding:13px 26px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{font-size:15px;color:#a9b0ba}
+footer a{white-space:nowrap}
+a{color:#7fb6ff}
+</style>
+</head>
+<body>
+<header><h1>Eat my commits</h1><div id="score" role="status">Loading</div></header>
+<main>
+  <canvas id="game" aria-label="A snake that follows your cursor and eats a year of GitHub contributions"></canvas>
+  <div id="over" hidden><p id="message"></p><button id="again">Play again</button></div>
+</main>
+<footer><span>Move your cursor, drag a finger, or use the arrow keys.</span><a href="https://github.com/zainnajamkhan">Back to GitHub</a></footer>
+<script>
+(function(){
+  // The picture on my GitHub profile, redrawn every day. Its squares are the board.
+  var SOURCE="https://raw.githubusercontent.com/zainnajamkhan/zainnajamkhan/output/snake-dark.svg";
+  var COLORS=["#161b22","#13294a","#1d4a85","#2a78d6","#7fb6ff"];
+  var canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+  var score=document.getElementById("score"),over=document.getElementById("over"),
+      message=document.getElementById("message"),again=document.getElementById("again");
+  var days=[],cells=[],size=16,left=0,total=0,started=0,playing=false,last=0;
+  var head={x:0,y:0,a:0},trail=[],target=null,keys={};
+
+  function parse(svg){
+    var level={},m,re=/\.c\.(c\w+)\{fill:var\(--c(\d)\)/g;
+    while((m=re.exec(svg))) level[m[1]]=+m[2];
+    var out=[],rect=/<rect class="c(?: (c\w+))?" x="(\d+)" y="(\d+)"/g;
+    while((m=rect.exec(svg))) out.push({col:(m[2]-2)/16,row:(m[3]-2)/16,level:m[1]?level[m[1]]||0:0});
+    return out;
+  }
+
+  // Wide screens show weeks across. Tall ones stack the year in three bands so squares stay big.
+  function layout(){
+    var w=canvas.clientWidth,h=canvas.clientHeight,ratio=window.devicePixelRatio||1;
+    canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);
+    if(!days.length) return;
+    var weeks=Math.max.apply(null,days.map(function(d){return d.col}))+1,bands=h>w?3:1;
+    var cols=Math.ceil(weeks/bands),rows=bands*8-1,old=size;
+    size=Math.min((w-40)/cols,(h-40)/rows);
+    var ox=(w-cols*size)/2,oy=(h-rows*size)/2;
+    cells.forEach(function(c){c.x=ox+(c.col%cols+.5)*size;c.y=oy+(Math.floor(c.col/cols)*8+c.row+.5)*size});
+    if(old!==size){trail=[];head.x=Math.min(Math.max(head.x,0),w);head.y=Math.min(Math.max(head.y,0),h)}
+  }
+
+  function start(){
+    cells=days.map(function(d){return {col:d.col,row:d.row,level:d.level,x:0,y:0}});
+    total=left=cells.filter(function(c){return c.level}).length;
+    layout();
+    head={x:canvas.clientWidth/2,y:canvas.clientHeight*.12,a:Math.PI/2};
+    trail=[];target=null;started=0;over.hidden=true;playing=true;show();
+  }
+  function show(){score.textContent=(total-left)+" of "+total+" days eaten"}
+
+  function finish(){
+    playing=false;
+    var s=((performance.now()-started)/1000).toFixed(1);
+    message.textContent="My whole year, gone in "+s+" seconds.";
+    over.hidden=false;again.focus();
+  }
+
+  function step(dt){
+    var dx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),dy=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);
+    if(dx||dy) target={x:head.x+dx*size*4,y:head.y+dy*size*4};
+    if(!target) return;
+    if(!started) started=performance.now();
+    var tx=target.x-head.x,ty=target.y-head.y,d=Math.hypot(tx,ty);
+    if(d>size*.25){
+      var want=Math.atan2(ty,tx),turn=Math.atan2(Math.sin(want-head.a),Math.cos(want-head.a));
+      head.a+=turn*Math.min(1,dt*14);
+      var move=Math.min(d,Math.max(size*9,d*4)*dt);
+      head.x+=Math.cos(head.a)*move;head.y+=Math.sin(head.a)*move;
+      head.x=Math.min(Math.max(head.x,0),canvas.clientWidth);head.y=Math.min(Math.max(head.y,0),canvas.clientHeight);
+    }else if(dx||dy) target=null;
+    var p=trail[0];
+    if(!p||Math.hypot(head.x-p.x,head.y-p.y)>size*.12) trail.unshift({x:head.x,y:head.y});
+    cells.forEach(function(c){
+      if(c.level&&Math.hypot(c.x-head.x,c.y-head.y)<size*.72){c.level=0;left--;show()}
+    });
+    if(!left) finish();
+  }
+
+  function square(x,y,s,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x-s/2,y-s/2,s,s,s*.24);ctx.fill()}
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);
+    cells.forEach(function(c){square(c.x,c.y,size*.78,COLORS[c.level])});
+    if(!cells.length) return;
+    // Body: evenly spaced squares along the path the head took. It grows as it eats.
+    var want=5+Math.floor((total-left)/4),gap=size*.82,walked=0,at=1,body=[],prev=head;
+    for(var i=0;i<trail.length&&body.length<want;i++){
+      var q=trail[i],part=Math.hypot(q.x-prev.x,q.y-prev.y);
+      while(part&&walked+part>=gap*at&&body.length<want){
+        var t=(gap*at-walked)/part;
+        body.push({x:prev.x+(q.x-prev.x)*t,y:prev.y+(q.y-prev.y)*t});at++;
+      }
+      walked+=part;prev=q;
+    }
+    trail.length=Math.min(trail.length,i+20);
+    for(i=body.length-1;i>=0;i--) square(body[i].x,body[i].y,size*(.8-.35*i/want),"#4a95ea");
+    ctx.save();ctx.translate(head.x,head.y);ctx.rotate(head.a);
+    square(0,0,size*1.02,"#8fc0ff");
+    ctx.fillStyle="#0a0b0d";
+    [-1,1].forEach(function(s){ctx.beginPath();ctx.arc(size*.2,s*size*.22,size*.09,0,7);ctx.fill()});
+    ctx.restore();
+    if(target&&playing){ctx.strokeStyle="#ffffff66";ctx.lineWidth=2;ctx.beginPath();ctx.arc(target.x,target.y,5,0,7);ctx.stroke()}
+  }
+
+  function frame(now){
+    var dt=Math.min((now-last)/1000,.05);last=now;
+    if(playing) step(dt);
+    draw();requestAnimationFrame(frame);
+  }
+
+  function point(e){var r=canvas.getBoundingClientRect();target={x:e.clientX-r.left,y:e.clientY-r.top}}
+  canvas.addEventListener("pointermove",point);
+  canvas.addEventListener("pointerdown",point);
+  addEventListener("keydown",function(e){if(e.key.indexOf("Arrow")===0){keys[e.key]=true;e.preventDefault()}});
+  addEventListener("keyup",function(e){delete keys[e.key]});
+  addEventListener("blur",function(){keys={}});
+  addEventListener("resize",layout);
+  again.addEventListener("click",start);
+
+  fetch(SOURCE).then(function(r){if(!r.ok) throw 0;return r.text()}).then(function(svg){
+    days=parse(svg);
+    if(!days.some(function(d){return d.level})) throw 0;
+    start();
+  }).catch(function(){score.textContent="Couldn't load my contributions. Try again in a minute."});
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
