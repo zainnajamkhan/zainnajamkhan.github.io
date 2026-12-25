@@ -9,7 +9,7 @@ Personal site, built from 3,491 WebGL blocks: one per commit. No build step, no 
     screens/         App Store screenshots
     apps/            app icons
     og.jpg           share image
-    seo/             the separate SEO page
+    seo/             the SEO page: 2,000 sheets of paper, on a sibling of the same engine (seo.js, seo.css); shares site.css and fonts/
 
 ## Editing
 
@@ -18,7 +18,8 @@ Personal site, built from 3,491 WebGL blocks: one per commit. No build step, no 
 - Commits per month and app are `MONTHS`, and must add up to `N` (3,491). Changing `N` means re-baking `blocks-data.js`.
 - With reduced motion switched on, blocks jump straight into place. Without WebGL, the page is plain text on colour.
 
-After rebuilding the CV: `cp ../cv/out/default/cv.pdf ./cv.pdf`
+After rebuilding the CV: `cp ../cv/out/default/default.pdf ./cv.pdf`
+SEO CV: `cp ../cv/out/portfolio/portfolio-seo.pdf ./seo/cv.pdf`
 
 ## Publish
 
