@@ -52,9 +52,9 @@ const build = {
     return f;
   },
   commits() { // one tower per month, coloured by app
-    const k = .8, pitch = 3.35, f = make({ W: narrow ? 74 : 96, H: narrow ? 50 : 51, fw: narrow ? .98 : .74, fh: narrow ? .46 : .74, sx: narrow ? 0 : .25, sy: .04, yaw: narrow ? -.72 : -.32, pitch: .3, at: [0, 17, 0], floor: 1, R: 64, tint: .55, labels: [] });
+    const k = .8, pitch = 3.35, f = make({ W: narrow ? 88 : 96, H: narrow ? 50 : 51, fw: narrow ? .98 : .74, fh: narrow ? .46 : .74, sx: narrow ? 0 : .25, sy: .04, yaw: narrow ? -.72 : -.32, pitch: .3, at: [0, 17, 0], floor: 1, R: 64, tint: .55, labels: [] });
     const cols = ['#e3203a', '#2456ff', '#ffc21a'].map(hex); let i = 0;
-    COMMITS.forEach((n, m) => { const x = (m - 14) * pitch; f.labels.push([x, Math.ceil(n / 9) * k + 2, 0]);
+    COMMITS.forEach((n, m) => { const x = (m - 14) * pitch; f.labels.push([x, narrow && !m ? -5.5 : Math.ceil(n / 9) * k + 2, 0]);
       for (let q = 0; q < n; q++, i++) { put(f, i, x + (q % 3 - 1) * k * 1.02, ((q / 9 | 0) + .5) * k * 1.02, ((q / 3 | 0) % 3 - 1) * k * 1.02, cols[Math.min(2, repoOf[i])], k); f.d[i] = m * .03 + q / 411 * .6; } });
     return f;
   },
@@ -241,7 +241,7 @@ function read() {
   if (k === 'search' && !manual) filter((1 << clamp(Math.floor(p * 5.4), 0, 4)) - 1); else if (k !== 'search') manual = false;
   if (k !== curKey) { curKey = k; cur = get(k); adopt(cur); root.style.setProperty('--ink', worldNow()[1]); root.style.setProperty('--world', worldNow()[0]); $('meta[name=theme-color]').content = worldNow()[0]; drop = false; fit(s); }
   if (!still) reels.forEach((e, i) => { const b = e.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) return; const q = clamp((innerHeight - b.top) / (innerHeight + b.height)), room = e.scrollWidth - innerWidth; e.style.transform = `translateX(${(-(i ? 1 - q : q) * room).toFixed(1)}px)`; });
-  if (k === 'commits') cur.dyaw = (p - .5) * .55; if (k === 'search') cur.dyaw = (p - .5) * .35;
+  if (k === 'commits') cur.dyaw = (p - .5) * (narrow ? .12 : .55); if (k === 'search') cur.dyaw = (p - .5) * .35;
 }
 function pick(i) { app = (i + 8) % 8; panels.forEach((e, n) => e.classList.toggle('on', n === app)); dots.forEach((e, n) => e.setAttribute('aria-pressed', n === app)); }
 pick(0);
@@ -249,7 +249,7 @@ pick(0);
 /* ---------- little readouts ---------- */
 const tip = $('#tip'), tagEls = { commits: $$('#labels .m'), search: $$('#labels .p') }; let tipOn = -1;
 function labels() {
-  for (const k in tagEls) { const on = curKey === k && !covered; tagEls[k].forEach((e, i) => { const f = F[k]; e.classList.toggle('on', on); if (!on) return; const q = project(f.labels[+e.dataset.i]); e.style.transform = `translate(${clamp(q[0], 50, innerWidth - 50).toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-100%)`; }); }
+  for (const k in tagEls) { const on = curKey === k && !covered; tagEls[k].forEach((e, i) => { const f = F[k]; e.classList.toggle('on', on); if (!on) return; const q = project(f.labels[+e.dataset.i]); e.style.transform = `translate(${clamp(q[0], 66, innerWidth - 66).toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-100%)`; }); }
   let hit = -1; if (mouse.on && fine && !covered && /hero|commits|wall/.test(curKey) && !mouse.ui) { const px = (mouse.x * .5 + .5) * innerWidth, py = (.5 - mouse.y * .5) * innerHeight; let best = 1e9; for (let i = 0; i < N; i++) { const a = i * 3, q = project([pos[a], pos[a + 1], pos[a + 2]]), d = (q[0] - px) ** 2 + (q[1] - py) ** 2 + q[2] * .5; if (d < best && (q[0] - px) ** 2 + (q[1] - py) ** 2 < 160) { best = d; hit = i; } } }
   tip.classList.toggle('on', hit >= 0); if (hit >= 0) { if (hit !== tipOn) { const m = monthOf[hit]; tip.textContent = curKey === 'commits' ? `${month(m)}: ${COMMITS[m]} commits` : `Commit ${fmt(hit + 1)}: ${REPOS[repoOf[hit]]}, ${month(m)}`; } const x = (mouse.x * .5 + .5) * innerWidth, y = (.5 - mouse.y * .5) * innerHeight; tip.style.transform = `translate(${Math.min(x + 16, innerWidth - 210)}px,${Math.max(y - 40, 8)}px)`; } tipOn = hit;
   if (shown !== goal) { shown += Math.sign(goal - shown) * Math.max(1, Math.round(Math.abs(goal - shown) * .12)); countEl.textContent = fmt(shown); }
