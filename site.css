@@ -69,3 +69,4 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
  .pair{grid-template-columns:1fr}.kit dl{grid-template-columns:1fr;gap:28px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}.posters{overflow-x:auto}}
+.nogl .needgl,html:not(.js) .needgl{display:none}
