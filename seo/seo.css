@@ -1,0 +1,20 @@
+/* Only what differs from ../site.css */
+:root{--ink:#fff;--world:#2f3cff}
+.js #rank{height:230svh}.js #ai{height:170svh}.js #store{height:270svh}.js #bwz{height:170svh}.js #check{height:190svh}
+#rank .reads span{font-weight:800;font-size:1.15em}.pin .reads a{font-size:clamp(17px,1.35vw,22px);padding-block:12px}
+#sort{display:flex;flex-wrap:wrap;gap:8px}#sort button{font:700 17px/1.2 Gabarito,sans-serif;min-height:48px;padding:8px 18px;border:0;border-radius:15px;background:none;color:inherit;box-shadow:inset 0 0 0 2.5px;cursor:pointer;transition:background .25s,color .25s}#sort button[aria-pressed=true]{box-shadow:none;background:var(--ink);color:var(--world)}
+#faults{display:grid;gap:6px;font-weight:700}#faults li{display:flex;justify-content:space-between;gap:14px;padding:8px 14px;border-radius:12px;box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 22%,transparent);transition:background .3s,color .3s}#faults span{opacity:0;font-weight:500;transition:opacity .3s;text-align:right}
+#faults .bad{background:#e0223c;color:#fff}#faults .ok{background:#0d6b45;color:#fff}#faults .ok span{opacity:1}
+#labels .g{background:var(--ink);color:var(--world);border-radius:10px;padding:3px 10px 5px;font-size:15px}
+.facts,.writing{min-height:100svh;padding:clamp(56px,8vw,120px) var(--g)}.facts h2,.writing h2{max-width:12em}
+.facts{background:#c8f560;color:#16240a}.facts dl{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:32px var(--g);margin-block:clamp(32px,5vw,72px)}.facts dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}.facts dd{font-size:clamp(64px,10vw,176px);line-height:.86;font-weight:900;letter-spacing:-.045em}.facts dt{max-width:17em;line-height:1.3}.facts>p{max-width:38em}.facts .small{margin-top:18px}
+.writing{background:#ffd9c2;color:#3a1206}.writing .reads{margin-block:clamp(28px,4vw,56px)}.writing .reads a{font-size:clamp(20px,2.3vw,36px);font-weight:800;padding-block:clamp(14px,1.6vw,24px)}.writing>p{max-width:38em}
+.kit{background:#10143d;color:#cfd6ff}.kit dt{color:#c8f560}
+.nogl #sort,.nogl #sort~.small,html:not(.js) #sort,html:not(.js) #faults,html:not(.js) .holdrow{display:none}
+@media(max-width:759px) and (max-aspect-ratio:1/1),(max-aspect-ratio:17/20){
+ #labels .g{font-size:12.5px;padding:2px 7px 3px;border-radius:8px}.facts dl{grid-template-columns:1fr}.facts dd{font-size:clamp(72px,24vw,150px)}
+ .pin.side>p:not(.links):not(.holdrow){font-size:16px;line-height:1.38}.pin .reads a{padding-block:10px;font-size:17px}#faults{font-size:16px;gap:5px}#faults li{padding:6px 12px}#run{min-height:52px}#sort button{padding-inline:13px;font-size:16px;min-height:44px}
+}
+@media(max-width:759px) and (max-aspect-ratio:1/1) and (max-height:680px){.pin{gap:9px}.pin h2{font-size:28px}.pin.side>p:not(.links):not(.holdrow){font-size:15px}.pin .small{font-size:13px!important}#faults{font-size:14px}#faults li{padding-block:4px}}
+@media(min-aspect-ratio:17/20) and (max-height:760px){#sort button{font-size:15px;min-height:40px}#faults li{padding-block:5px}.pin .reads a{font-size:clamp(14px,2.6vh,19px);padding-block:clamp(6px,1.4vh,11px)}}
+@media(min-aspect-ratio:17/20) and (max-height:480px){.pin.side>p:nth-of-type(n+2):not(.links):not(.holdrow):not(#sort),.pin .small{display:none}#faults li{padding-block:3px}}
