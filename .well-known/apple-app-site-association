@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["CU82DCKHTL.com.zainnajam.monstersays", "CU82DCKHTL.com.zainnajam.monstersays.dev"],
+        "components": [{ "/": "/monster-says/*", "#": "m=*", "comment": "Monster Says: only links that carry a monster" }]
+      }
+    ]
+  }
+}

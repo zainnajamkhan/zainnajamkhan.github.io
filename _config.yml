@@ -1,0 +1,2 @@
+# Publishes the hidden folder that lets links open the Monster Says app.
+include: [".well-known"]
