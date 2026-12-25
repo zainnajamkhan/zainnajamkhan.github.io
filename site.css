@@ -36,6 +36,7 @@ h1{font-size:clamp(34px,4.6vw,76px);line-height:.96;letter-spacing:-.025em;font-
 
 .pin.top>h2{max-width:11em}
 .figs{display:flex;flex-direction:column;gap:14px}.figs div{display:flex;flex-direction:column-reverse}.figs dd{font-size:clamp(34px,3.6vw,58px);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.figs dt{max-width:15em;line-height:1.25}
+.keys div{padding-left:34px;position:relative}.keys div::before{content:"";position:absolute;left:0;top:.35em;width:22px;height:22px;border-radius:6px;background:var(--k)}.k1{--k:#e3203a}.k2{--k:#2456ff}.k3{--k:#ffc21a}.also{max-width:17em!important}
 .figs.two{flex-direction:row;gap:28px}.figs.two div{flex:1;justify-content:flex-end}
 
 #ask{font-size:clamp(23px,2.3vw,36px);line-height:1.5;font-weight:600;max-width:none}

@@ -1,10 +1,10 @@
-/* 1,926 blocks, one per commit. Hand-written WebGL2: two instanced draw calls a
+/* 3,491 blocks, one per commit. Hand-written WebGL2: two instanced draw calls a
    frame (shadow map, then colour), a spring per block, no libraries.
    Each <section data-f="..."> picks a formation from F below. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const N = 1926, M = N + 1, root = document.documentElement, D = window.BLOCKS;
+const N = 3491, M = N + 1, root = document.documentElement, D = window.BLOCKS;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -12,15 +12,19 @@ const smooth = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 
 const lin = v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
 const hex = h => [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16) / 255));
 const srgb = c => 'rgb(' + c.map(v => Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055))).join(' ') + ')';
-const rnd = (seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(1926);
+const rnd = (seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(3491);
 const R = Float32Array.from({ length: M * 4 }, rnd);
 const fmt = n => n.toLocaleString('en-US');
 
 /* ---------- the data ---------- */
-const COMMITS = [6,10,93,22,0,0,0,0,35,105,92,188,164,150,134,48,113,94,140,84,105,91,93,141,18];
+// Commits per month from August 2024, split by app. Counted from git on 2026-12-25: my author
+// emails only, no merges or stashes, and rebased copies of one commit counted once.
+const REPOS = ["Bayut", "dubizzle and OLX", "Pip", "NicFree", "Imsak", "Wide Awake", "Tabs", "Blinds", "Crumbly", "Scrub"];
+const MONTHS = [[10,0,0,0,0,0,0,0,0,0],[9,0,0,0,0,0,0,0,0,0],[85,1,0,0,0,0,0,0,0,0],[18,68,0,0,0,0,0,0,0,0],[0,145,0,0,0,0,0,0,0,0],[0,154,0,0,0,0,0,0,0,0],[0,202,0,0,0,0,0,0,0,0],[0,124,0,0,0,0,0,0,0,0],[34,104,0,0,0,0,0,0,0,0],[134,0,0,0,0,0,0,0,0,0],[231,0,0,0,0,0,0,0,0,0],[167,0,0,0,0,0,0,0,0,0],[143,0,0,0,0,0,0,0,0,0],[118,0,0,0,0,0,0,0,0,0],[134,0,0,0,0,0,0,0,0,0],[48,0,0,0,0,0,0,0,0,0],[103,0,0,0,0,0,0,0,0,0],[89,0,0,0,0,0,0,0,0,0],[115,0,0,0,0,0,0,0,0,0],[61,0,0,0,0,0,0,0,0,0],[89,0,0,0,0,0,0,0,0,0],[94,0,0,0,0,0,0,0,0,0],[152,0,0,0,0,0,0,0,0,0],[158,0,0,0,0,0,0,0,0,0],[73,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,27,25,0,0,0,0,0,0],[0,0,124,78,113,42,54,0,0,0],[0,0,17,27,3,46,11,22,15,24]];
+const COMMITS = MONTHS.map(m => m.reduce((a, b) => a + b));
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const month = m => MON[(m + 7) % 12] + ' ' + (2024 + Math.floor((m + 7) / 12));
-const monthOf = new Uint8Array(N); { let i = 0; COMMITS.forEach((n, m) => { while (n--) monthOf[i++] = m; }); }
+const monthOf = new Uint8Array(N), repoOf = new Uint8Array(N); { let i = 0; MONTHS.forEach((r, m) => r.forEach((n, g) => { while (n--) { monthOf[i] = m; repoOf[i++] = g; } })); }
 const APPS = [ // icon key, world colour, ink
   ['Pip', '#a6dfbd', '#10291c'], ['WideAwake', '#ff6a2b', '#240a00'], ['Imsak', '#0c3a30', '#f6e6c4'], ['NicFree', '#ffc985', '#2b1500'],
   ['Tabs', '#93d3c8', '#062a26'], ['Blinds', '#efc55f', '#1f1700'], ['Crumbly', '#d98a35', '#241000'], ['Scrub', '#35dcb6', '#07182c']];
@@ -39,65 +43,65 @@ const build = {
     const b = narrow ? D.tall : D.wide, cells = [], cream = hex('#fff3e4');
     for (let i = 0; i < b.w * b.h; i++) if (parseInt(b.bits[i >> 2], 16) >> (3 - i % 4) & 1) cells.push([i % b.w, i / b.w | 0]);
     if (!narrow) cells.sort((a, c) => a[0] - c[0] || a[1] - c[1]);
-    const H = narrow ? b.h - 1 : b.h;
-    const f = make({ W: b.w + 2, H: H + 2, fw: narrow ? .9 : .93, fh: narrow ? .56 : .6, sx: 0, sy: narrow ? .3 : .2, R: narrow ? 42 : 56, yaw: .0, pitch: .0, tint: .42 });
-    cells.forEach(([x, y], i) => { const extra = y >= H; put(f, i, x - b.w / 2 + .5, H / 2 - (extra ? y - 1 : y) - .5, extra ? 1 : 0, cream, .97); f.d[i] = x / b.w * .7 + R[i * 4] * .25; });
+    const H = b.h, k = (narrow ? 50 : 96) / b.w;
+    const f = make({ W: b.w * k + 2, H: H * k + 2, fw: narrow ? .9 : .93, fh: narrow ? .56 : .6, sx: 0, sy: narrow ? .3 : .2, R: narrow ? 42 : 56, yaw: .0, pitch: .0, tint: .42 });
+    cells.forEach(([x, y], i) => { put(f, i, (x - b.w / 2 + .5) * k, (H / 2 - y - .5) * k, 0, cream, .97 * k); f.d[i] = x / b.w * .7 + R[i * 4] * .25; });
     f.live = (i, t, o) => { // a slow swell runs through the letters
       const x = f.p[i * 3], y = f.p[i * 3 + 1], w = Math.max(0, Math.sin(x * .085 + y * .06 - t * .9)) ** 3, v = Math.sin(x * .21 - y * .17 + t * .7) * .5 + .5;
       o[0] = w * 3.4 + v * .7; o[1] = 0; };
     return f;
   },
-  commits() {
-    const f = make({ W: narrow ? 76 : 92, H: narrow ? 58 : 54, fw: narrow ? .98 : .74, fh: narrow ? .46 : .74, sx: narrow ? 0 : .3, sy: narrow ? .2 : -.08, yaw: narrow ? -.72 : -.42, pitch: .3, at: [0, 18, 0], floor: 1, R: 62, tint: .55, labels: [] });
-    const lo = hex('#ff8a5c'), hi = hex('#d3122f'); let i = 0;
-    COMMITS.forEach((n, m) => { const x = (m - 12) * 3.3; f.labels.push([x, Math.ceil(n / 4) + 2.6, 0]);
-      for (let k = 0; k < n; k++, i++) { const h = n / 188; put(f, i, x + (k & 1 ? .52 : -.52), (k >> 2) * 1.03 + .5, k & 2 ? .52 : -.52, lo.map((v, j) => mix(v, hi[j], h * .75 + (k / n) * .25)), 1); f.d[i] = m * .035 + (k / 188) * .6; } });
+  commits() { // one tower per month, coloured by app
+    const k = .8, pitch = 3.35, f = make({ W: narrow ? 74 : 96, H: narrow ? 50 : 51, fw: narrow ? .98 : .74, fh: narrow ? .46 : .74, sx: narrow ? 0 : .25, sy: .04, yaw: narrow ? -.72 : -.32, pitch: .3, at: [0, 17, 0], floor: 1, R: 64, tint: .55, labels: [] });
+    const cols = ['#e3203a', '#2456ff', '#ffc21a'].map(hex); let i = 0;
+    COMMITS.forEach((n, m) => { const x = (m - 14) * pitch; f.labels.push([x, Math.ceil(n / 9) * k + 2, 0]);
+      for (let q = 0; q < n; q++, i++) { put(f, i, x + (q % 3 - 1) * k * 1.02, ((q / 9 | 0) + .5) * k * 1.02, ((q / 3 | 0) % 3 - 1) * k * 1.02, cols[Math.min(2, repoOf[i])], k); f.d[i] = m * .03 + q / 411 * .6; } });
     return f;
   },
   search() {
     const f = make({ W: 78, H: narrow ? 42 : 52, fw: narrow ? 1.16 : .56, fh: narrow ? .5 : .8, sx: narrow ? 0 : .4, sy: narrow ? .42 : -.02, yaw: -.3, pitch: .72, at: [0, 0, 0], floor: 1, R: 52, tint: .4 });
     const cells = []; // listings on a made-up stretch of coast
-    for (let q = 0; q < 66; q++) for (let r = 0; r < 40; r++) { if (q % 11 === 10 || r % 9 === 8) continue; const x = q - 32.5, z = r - 20, coast = 15 + Math.sin(x * .11) * 3 + Math.sin(x * .31) * 1.2; cells.push([Math.max(z - coast, Math.abs(x) / 33 * 6 - 6 + (-z - 12) * .35), x, z]); }
+    for (let q = 0; q < 90; q++) for (let r = 0; r < 54; r++) { if (q % 15 === 14 || r % 12 === 11) continue; const x = (q - 44.5) * .74, z = r * .74 - 20, coast = 15 + Math.sin(x * .11) * 3 + Math.sin(x * .31) * 1.2; cells.push([Math.max(z - coast, Math.abs(x) / 33 * 6 - 6 + (-z - 12) * .35), x, z]); }
     cells.sort((a, b) => a[0] - b[0]); const use = cells.slice(0, N).sort((a, b) => a[1] - b[1]);
     f.tag = new Uint8Array(N);
     use.forEach(([, x, z], i) => { const mar = Math.hypot(x + 20, z - 8) < 11.5, dif = Math.hypot(x - 15, (z + 2) * 1.1) < 15.5 || (x < 15 && x > -24 && Math.abs(z - 4 - Math.sin(x * .1) * 2) < 4.4);
       f.tag[i] = (R[i * 4] < .34) | mar << 1 | (R[i * 4 + 1] < .42) << 2 | dif << 3; put(f, i, x * 1.08, .5, z * 1.08, [0, 0, 0]); f.d[i] = R[i * 4 + 2] * .35 + (x + 33) * .008; });
     f.labels = [[-20 * 1.08, 15, 2 * 1.08], [15 * 1.08, 9, -2 * 1.08]];
     f.paint = mask => { let n = 0; const on = hex('#ffd84a'), off = hex('#0f5a49'), all = hex('#3fae8c');
-      for (let i = 0; i < N; i++) { const ok = (f.tag[i] & mask) === mask; n += ok; const c = !mask ? all : ok ? on : off; f.c.set(c, i * 3); f.p[i * 3 + 1] = !mask ? .5 + R[i * 4 + 3] * .5 : ok ? 1.2 + popcount(mask) * 1.1 : .28; f.s[i] = !mask ? .9 : ok ? 1.05 + popcount(mask) * .12 : .56; f.d[i] = Math.hypot(f.p[i * 3] + 22, f.p[i * 3 + 2] - 8) * .006; }
+      for (let i = 0; i < N; i++) { const ok = (f.tag[i] & mask) === mask; n += ok; const c = !mask ? all : ok ? on : off; f.c.set(c, i * 3); f.p[i * 3 + 1] = !mask ? .5 + R[i * 4 + 3] * .5 : ok ? 1.2 + popcount(mask) * 1.1 : .28; f.s[i] = !mask ? .68 : ok ? .78 + popcount(mask) * .12 : .42; f.d[i] = Math.hypot(f.p[i * 3] + 22, f.p[i * 3 + 2] - 8) * .006; }
       return n; };
     f.paint(0); return f;
   },
   spin() {
     const f = make({ W: 60, H: 60, fw: narrow ? .84 : .5, fh: narrow ? .46 : .8, sx: narrow ? 0 : .42, sy: narrow ? .42 : 0, yaw: -.34, pitch: .16, R: 46, tint: .62 }); f.k = new Uint8Array(M);
-    for (let i = 0; i < N; i++) { const k = i % 12, j = i / 12 | 0, a = -k * Math.PI / 6, w = j % 5, l = (j / 5 | 0) % 16, h = j / 80 | 0; // 5 wide, 16 long, 2 deep
-      const lx = (w - 2) * 1.02, ly = 13 + l * 1.02, z = h * 1.02; if (h > 1) { put(f, i, lx * Math.cos(a) - ly * Math.sin(a), lx * Math.sin(a) + ly * Math.cos(a), 2.04, [.05, .05, .06], 1, a); }
-      else put(f, i, lx * Math.cos(a) - ly * Math.sin(a), lx * Math.sin(a) + ly * Math.cos(a), z, [.05, .05, .06], 1, a); f.k[i] = k; f.d[i] = k * .05 + R[i * 4] * .15; }
+    for (let i = 0; i < N; i++) { const k = i % 12, j = i / 12 | 0, a = -k * Math.PI / 6, k0 = .75, w = j % 7, l = (j / 7 | 0) % 20, h = j / 140 | 0; // 7 wide, 20 long, 2 deep, the spares tucked behind
+      const lx = (w - 3) * 1.02 * k0, ly = 13 + l * 1.02 * k0, z = h > 1 ? 0 : h * 1.02 * k0;
+      put(f, i, lx * Math.cos(a) - ly * Math.sin(a), lx * Math.sin(a) + ly * Math.cos(a), z, [.05, .05, .06], h > 1 ? k0 * .9 : k0, a); f.k[i] = k; f.d[i] = k * .05 + R[i * 4] * .15; }
     f.live = (i, t, o) => { const g = ((phase * 12 - f.k[i]) % 12 + 12) % 12 / 12, v = (1 - g) ** 1.6; o[0] = v * 5; o[1] = 1; const q = Math.sqrt(v); o[2] = o[3] = mix(.6, .003, q); o[4] = mix(.64, .004, q); };
     return f;
   },
   app(a) {
     const [name, bg] = APPS[a], raw = atob(D.icons[name]), at = D.cells.split(' '), f = make({ W: 47, H: 47, fw: narrow ? .84 : .46, fh: narrow ? .46 : .78, sx: narrow ? 0 : .42, sy: narrow ? .4 : -.02, yaw: a % 2 ? -.42 : -.3, pitch: a % 2 ? .1 : .2, R: 36, tint: .5 });
-    const px = i => [0, 1, 2].map(k => raw.charCodeAt(i * 3 + k) / 255), base = px(700).map((_, k) => (px(20)[k] + px(140)[k]) / 2);
-    for (let i = 0; i < N; i++) { const c = px(i), y = at[i] / 45 | 0, x = at[i] % 45, d = Math.hypot(c[0] - base[0], c[1] - base[1], c[2] - base[2]); // relief follows the artwork
-      put(f, i, x - 22, 22 - y, Math.min(d, .8) * 3.4, c.map(lin), .985); f.d[i] = (x + y) / 90 * .55 + R[i * 4] * .1; }
+    const g = 61, k = 45 / g, px = i => [0, 1, 2].map(k => raw.charCodeAt(i * 3 + k) / 255), base = px(700).map((_, k) => (px(20)[k] + px(260)[k]) / 2);
+    for (let i = 0; i < N; i++) { const c = px(i), y = at[i] / g | 0, x = at[i] % g, d = Math.hypot(c[0] - base[0], c[1] - base[1], c[2] - base[2]); // relief follows the artwork
+      put(f, i, (x - 30) * k, (30 - y) * k, Math.min(d, .8) * 3, c.map(lin), .985 * k); f.d[i] = (x + y) / 122 * .55 + R[i * 4] * .1; }
     f.world = [bg, APPS[a][2]]; return f;
   },
   page() { // paragraphs of blocks
     const f = make({ W: 62, H: 60, fw: narrow ? .9 : .48, fh: narrow ? .46 : .86, sx: narrow ? 0 : .44, sy: narrow ? .4 : -.02, yaw: -.46, pitch: .3, R: 46, tint: .6 }), ink = hex('#1d1500'), red = hex('#ff4a1c');
     const spots = []; let row = 0;
     const words = (len, s, c, h) => { let x = 0; while (x < len) { const w = 3 + Math.floor(rnd() * 7); for (let k = 0; k < w && x < len; k++, x++) for (let q = 0; q < h; q++) spots.push([x, row + q, s, c]); x += h > 1 ? 2 : 1; } row += h + 1; };
-    words(44, 1, red, 4); words(30, 1, red, 4); row += 1; let line = 0;
-    while (spots.length < N + 80) { line++; words(line % 7 === 0 ? 26 : 57 + Math.floor(rnd() * 4), 1, ink, 1); if (line % 7 === 0) row += 1; }
-    const tall = spots[N - 1][1]; for (let i = 0; i < N; i++) { const [x, y, , c] = spots[i]; put(f, i, x - 30, tall / 2 - y, 0, c, .94); f.d[i] = y / tall * .7 + x * .004; }
-    f.H = tall + 4; f.live = (i, t, o) => { const y = f.p[i * 3 + 1]; o[0] = Math.max(0, Math.sin(y * .16 + f.p[i * 3] * .03 + t * 1.1)) ** 6 * 2.4; o[1] = 0; };
+    const k = .745; words(58, 1, red, 5); words(40, 1, red, 5); row += 1; let line = 0;
+    while (spots.length < N + 80) { line++; words(line % 7 === 0 ? 34 : 76 + Math.floor(rnd() * 5), 1, ink, 1); if (line % 7 === 0) row += 1; }
+    const tall = spots[N - 1][1]; for (let i = 0; i < N; i++) { const [x, y, , c] = spots[i]; put(f, i, (x - 40) * k, (tall / 2 - y) * k, 0, c, .94 * k); f.d[i] = y / tall * .7 + x * .004; }
+    f.H = tall * k + 4; f.live = (i, t, o) => { const y = f.p[i * 3 + 1]; o[0] = Math.max(0, Math.sin(y * .16 + f.p[i * 3] * .03 + t * 1.1)) ** 6 * 2.4; o[1] = 0; };
     return f;
   },
-  wall() { // 41 x 47 = 1,927, so exactly one block is missing
-    const cols = narrow ? 41 : 47, rows = 1927 / cols, f = make({ W: cols, H: rows, fw: narrow ? .9 : .5, fh: narrow ? .5 : .8, sx: narrow ? 0 : .42, sy: narrow ? .4 : 0, yaw: -.36, pitch: .14, R: 40, tint: .42 }), cream = hex('#fff3e4');
-    const hx = Math.round(cols * .62), hy = Math.round(rows * .4); let i = 0;
-    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const X = (x - (cols - 1) / 2) * 1.02, Y = ((rows - 1) / 2 - y) * 1.02; if (x === hx && y === hy) { f.gap = [X, Y]; continue; } put(f, i, X, Y, 0, cream, 1); f.d[i] = (rows - y) / rows * .6 + R[i * 4] * .2; i++; }
-    const pink = hex('#ffd43b'); put(f, N, f.gap[0], f.gap[1], 9, pink, 2.6);
+  wall() { // an app icon of 3,492 cells with one block missing
+    const g = 61, k = 47 / g, f = make({ W: 48, H: 48, fw: narrow ? .9 : .5, fh: narrow ? .5 : .8, sx: narrow ? 0 : .42, sy: narrow ? .4 : 0, yaw: -.36, pitch: .14, R: 40, tint: .42 }), cream = hex('#fff3e4');
+    const cells = []; for (let y = 0; y < g; y++) for (let x = 0; x < g; x++) cells.push([(Math.abs(x - 30) / 30.5) ** 5 + (Math.abs(y - 30) / 30.5) ** 5, x, y]);
+    let i = 0; for (const [, x, y] of cells.sort((a, b) => a[0] - b[0]).slice(0, N + 1).sort((a, b) => b[2] - a[2] || a[1] - b[1])) { const X = (x - 30) * k * 1.02, Y = (30 - y) * k * 1.02; if (x === 37 && y === 25) { f.gap = [X, Y]; continue; } put(f, i, X, Y, 0, cream, k); f.d[i] = (g - y) / g * .6 + R[i * 4] * .2; i++; }
+    f.k1 = k; put(f, N, f.gap[0], f.gap[1], 9, hex('#ffd43b'), 2.6);
     f.live = (i, t, o) => { if (i === N) { o[0] = drop ? -9 : Math.sin(t * 1.8) * 1.2; o[1] = 0; return; } const d = Math.hypot(f.p[i * 3] - f.gap[0], f.p[i * 3 + 1] - f.gap[1]); o[0] = Math.max(0, Math.sin(d * .42 - t * 2)) ** 4 * 1.5 * Math.exp(-d * .06); o[1] = 0; };
     return f;
   }
@@ -177,7 +181,7 @@ function step(dt, t) {
     let ang = 0;
     if (mine && m) { const dx = pos[a] - m[0], dy = pos[a + A] - m[A], d2 = dx * dx + dy * dy; if (d2 < rad * rad * 4) { const g = Math.exp(-d2 / (rad * rad) * 2.4); lift += g * 6.5; const d = Math.sqrt(d2) + .4; x += dx / d * g * 2.6; if (f.floor) z += dy / d * g * 2.6; else y += dy / d * g * 2.6; ang = g * 1.1; } }
     for (const w of waves) { const dx = pos[a] - w.p[0], dy = pos[a + A] - w.p[A], d = Math.hypot(dx, dy) + .01, q = d - w.t * 58, g = Math.exp(-q * q / 26) * Math.exp(-w.t * 1.5); if (g > .02) { vel[a + up] += g * 420 * dt; vel[a] += dx / d * g * 120 * dt; vel[a + A] += dy / d * g * 120 * dt; } }
-    if (i === N && f.key === 'wall') { ts[i] = drop ? 1 : 2.2; if (!drop) { x += 5; y += 5; } }
+    if (i === N && f.key === 'wall') { ts[i] = drop ? f.k1 : 2.2; if (!drop) { x += 5; y += 5; } }
     if (loose || speed) { const q = loose * loose, u = R[(i * 4 + 7) % (M * 4)] - .5, v = R[i * 4 + 1] - .5; x += (R[i * 4] - .5) * q * 46; y += v * q * 34 + (f.floor ? Math.abs(speed) : speed) * (.25 + R[i * 4 + 2]) * 3.2; z += (f.floor ? u * 30 : 8 + R[i * 4 + 3] * 34) * q; ang += q * 1.6; }
     if (f.floor) y += lift; else z += lift;
     const K = f.k ? 90 : 58 + R[i * 4 + 3] * 40;
@@ -237,7 +241,7 @@ function read() {
   if (k === 'search' && !manual) filter((1 << clamp(Math.floor(p * 5.4), 0, 4)) - 1); else if (k !== 'search') manual = false;
   if (k !== curKey) { curKey = k; cur = get(k); adopt(cur); root.style.setProperty('--ink', worldNow()[1]); root.style.setProperty('--world', worldNow()[0]); $('meta[name=theme-color]').content = worldNow()[0]; drop = false; fit(s); }
   if (!still) reels.forEach((e, i) => { const b = e.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) return; const q = clamp((innerHeight - b.top) / (innerHeight + b.height)), room = e.scrollWidth - innerWidth; e.style.transform = `translateX(${(-(i ? 1 - q : q) * room).toFixed(1)}px)`; });
-  if (k === 'commits') cur.dyaw = (p - .5) * .9; if (k === 'search') cur.dyaw = (p - .5) * .35;
+  if (k === 'commits') cur.dyaw = (p - .5) * .55; if (k === 'search') cur.dyaw = (p - .5) * .35;
 }
 function pick(i) { app = (i + 8) % 8; panels.forEach((e, n) => e.classList.toggle('on', n === app)); dots.forEach((e, n) => e.setAttribute('aria-pressed', n === app)); }
 pick(0);
@@ -246,8 +250,8 @@ pick(0);
 const tip = $('#tip'), tagEls = { commits: $$('#labels .m'), search: $$('#labels .p') }; let tipOn = -1;
 function labels() {
   for (const k in tagEls) { const on = curKey === k && !covered; tagEls[k].forEach((e, i) => { const f = F[k]; e.classList.toggle('on', on); if (!on) return; const q = project(f.labels[+e.dataset.i]); e.style.transform = `translate(${clamp(q[0], 50, innerWidth - 50).toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-100%)`; }); }
-  let hit = -1; if (mouse.on && fine && !covered && /hero|commits|wall/.test(curKey) && !mouse.ui) { const px = (mouse.x * .5 + .5) * innerWidth, py = (.5 - mouse.y * .5) * innerHeight; let best = 1e9; for (let i = 0; i < N; i++) { const a = i * 3, q = project([pos[a], pos[a + 1], pos[a + 2]]), d = (q[0] - px) ** 2 + (q[1] - py) ** 2 + q[2] * .5; if (d < best && (q[0] - px) ** 2 + (q[1] - py) ** 2 < 260) { best = d; hit = i; } } }
-  tip.classList.toggle('on', hit >= 0); if (hit >= 0) { if (hit !== tipOn) { const m = monthOf[hit]; tip.textContent = curKey === 'commits' ? `${month(m)}: ${COMMITS[m]} commits` : `Commit ${fmt(hit + 1)}, ${month(m)}`; } const x = (mouse.x * .5 + .5) * innerWidth, y = (.5 - mouse.y * .5) * innerHeight; tip.style.transform = `translate(${Math.min(x + 16, innerWidth - 210)}px,${Math.max(y - 40, 8)}px)`; } tipOn = hit;
+  let hit = -1; if (mouse.on && fine && !covered && /hero|commits|wall/.test(curKey) && !mouse.ui) { const px = (mouse.x * .5 + .5) * innerWidth, py = (.5 - mouse.y * .5) * innerHeight; let best = 1e9; for (let i = 0; i < N; i++) { const a = i * 3, q = project([pos[a], pos[a + 1], pos[a + 2]]), d = (q[0] - px) ** 2 + (q[1] - py) ** 2 + q[2] * .5; if (d < best && (q[0] - px) ** 2 + (q[1] - py) ** 2 < 160) { best = d; hit = i; } } }
+  tip.classList.toggle('on', hit >= 0); if (hit >= 0) { if (hit !== tipOn) { const m = monthOf[hit]; tip.textContent = curKey === 'commits' ? `${month(m)}: ${COMMITS[m]} commits` : `Commit ${fmt(hit + 1)}: ${REPOS[repoOf[hit]]}, ${month(m)}`; } const x = (mouse.x * .5 + .5) * innerWidth, y = (.5 - mouse.y * .5) * innerHeight; tip.style.transform = `translate(${Math.min(x + 16, innerWidth - 210)}px,${Math.max(y - 40, 8)}px)`; } tipOn = hit;
   if (shown !== goal) { shown += Math.sign(goal - shown) * Math.max(1, Math.round(Math.abs(goal - shown) * .12)); countEl.textContent = fmt(shown); }
 }
 
