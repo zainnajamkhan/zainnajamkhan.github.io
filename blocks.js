@@ -31,7 +31,7 @@ const APPS = [ // icon key, world colour, ink
 const WORLD = { hero: ['#ff4a1c', '#260800'], commits: ['#ffc2d4', '#3b0614'], search: ['#06392f', '#eafff6'], spin: ['#e9e9ee', '#111114'], page: ['#ffd43b', '#1d1500'], wall: ['#ff4a1c', '#260800'] };
 
 /* ---------- formations: fill pos/col/size/rot for every block ---------- */
-const stacked = matchMedia('(max-width: 759px), (max-aspect-ratio: 17/20)'); // same query as site.css
+const stacked = matchMedia('(max-width: 759px) and (max-aspect-ratio: 1/1), (max-aspect-ratio: 17/20)'); // same query as site.css
 let narrow = stacked.matches, asp = innerWidth / innerHeight;
 const F = {};
 const make = o => Object.assign({ p: new Float32Array(M * 3), c: new Float32Array(M * 3), s: new Float32Array(M).fill(1), r: new Float32Array(M), d: new Float32Array(M),
@@ -193,9 +193,9 @@ function step(dt, t) {
     inst[o] = pos[a]; inst[o + 1] = pos[a + 1]; inst[o + 2] = pos[a + 2]; inst[o + 3] = siz[i]; inst[o + 4] = axis[a]; inst[o + 5] = axis[a + 1]; inst[o + 6] = axis[a + 2]; inst[o + 7] = ang; inst[o + 8] = col[a]; inst[o + 9] = col[a + 1]; inst[o + 10] = col[a + 2]; inst[o + 11] = rot[i];
   }
 }
-// on a phone the blocks get whatever height the text leaves free
+// stacked scenes, and the hero everywhere: the blocks get whatever height the text leaves free
 let room = null;
-function fit(sec) { room = null; if (!narrow) return; const H = cv.clientHeight, b = $('.pin', sec).firstElementChild.offsetTop, top = curKey === 'hero' ? 50 : curKey === 'commits' ? 34 : 8, h = Math.max(70, b - top - 14); room = { fh: h / H * .92, sy: 1 - 2 * (top + h / 2) / H }; }
+function fit(sec) { room = null; const hero = curKey === 'hero'; if (!narrow && !hero) return; const H = cv.clientHeight, b = $('.pin', sec).firstElementChild.offsetTop, top = hero ? 56 : { commits: 34, search: 44 }[curKey] || 8, h = Math.max(70, b - top - (hero && !narrow ? 34 : curKey === 'commits' ? 34 : 14)); room = { fh: h / H * .92, sy: 1 - 2 * (top + h / 2) / H }; }
 function moveCam(dt, t) {
   const f = cur, k = camSet && !still ? 1 - Math.exp(-dt * 3.2) : 1, go = { yaw: f.yaw + (f.dyaw || 0), pitch: f.pitch, x: f.at[0] + (f.dx || 0), y: f.at[1], z: f.at[2], sx: f.sx, sy: room ? room.sy : f.sy, R: f.R, tint: f.tint, dist: Math.max(f.H / (2 * FOV * (room ? room.fh : f.fh)), f.W / (2 * FOV * asp * f.fw)) };
   for (const n in go) cam[n] += (go[n] - cam[n]) * k; camSet = true;
@@ -223,7 +223,7 @@ const project = p => { const w = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + V
 const worldNow = () => cur?.world || WORLD[cur?.key] || WORLD.hero;
 const panels = $$('.app'), dots = $$('#dots button'), chips = $$('#ask button'), countEl = $('#count'); let mask = 0, manual = false, shown = N, goal = N;
 const reels = $$('.reel');
-function filter(m) { if (m === mask) return; mask = m; chips.forEach((b, i) => b.setAttribute('aria-pressed', !!(m >> i & 1))); const f = get('search'); goal = f.paint(m); if (cur === f) adopt(f, true); if (still) { shown = goal; countEl.textContent = fmt(goal); } }
+function filter(m) { if (m === mask) return; mask = m; chips.forEach((b, i) => b.setAttribute('aria-pressed', !!(m >> i & 1))); const f = get('search'); goal = f.paint(m); if (cur === f) adopt(f, true); if (still || !gl || lost) { shown = goal; countEl.textContent = fmt(goal); } }
 // Scenes swap at a scroll position. A cover (opaque band) hides the swap: the next scene is
 // already in place underneath by the time the cover has filled the screen.
 let app = 0, sec = null, loose = 0, lastY = scrollY, speed = 0;
@@ -249,20 +249,22 @@ pick(0);
 /* ---------- little readouts ---------- */
 const tip = $('#tip'), tagEls = { commits: $$('#labels .m'), search: $$('#labels .p') }; let tipOn = -1;
 function labels() {
-  for (const k in tagEls) { const on = curKey === k && !covered; tagEls[k].forEach((e, i) => { const f = F[k]; e.classList.toggle('on', on); if (!on) return; const q = project(f.labels[+e.dataset.i]); e.style.transform = `translate(${clamp(q[0], 66, innerWidth - 66).toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-100%)`; }); }
-  let hit = -1; if (mouse.on && fine && !covered && /hero|commits|wall/.test(curKey) && !mouse.ui) { const px = (mouse.x * .5 + .5) * innerWidth, py = (.5 - mouse.y * .5) * innerHeight; let best = 1e9; for (let i = 0; i < N; i++) { const a = i * 3, q = project([pos[a], pos[a + 1], pos[a + 2]]), d = (q[0] - px) ** 2 + (q[1] - py) ** 2 + q[2] * .5; if (d < best && (q[0] - px) ** 2 + (q[1] - py) ** 2 < 160) { best = d; hit = i; } } }
-  tip.classList.toggle('on', hit >= 0); if (hit >= 0) { if (hit !== tipOn) { const m = monthOf[hit]; tip.textContent = curKey === 'commits' ? `${month(m)}: ${COMMITS[m]} commits` : `Commit ${fmt(hit + 1)}: ${REPOS[repoOf[hit]]}, ${month(m)}`; } const x = (mouse.x * .5 + .5) * innerWidth, y = (.5 - mouse.y * .5) * innerHeight; tip.style.transform = `translate(${Math.min(x + 16, innerWidth - 210)}px,${Math.max(y - 40, 8)}px)`; } tipOn = hit;
+  for (const k in tagEls) { const on = curKey === k && !covered && !lost; tagEls[k].forEach((e, i) => { const f = F[k]; e.classList.toggle('on', on); if (!on) return; const q = project(f.labels[+e.dataset.i]); e.style.transform = `translate(${clamp(q[0], 66, innerWidth - 66).toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-100%)`; }); }
+  let hit = -1; if (mouse.on && fine && !covered && /hero|commits|wall/.test(curKey) && !mouse.ui) { const px = (mouse.x * .5 + .5) * innerWidth, py = (.5 - mouse.y * .5) * cv.clientHeight; let best = 1e9; for (let i = 0; i < N; i++) { const a = i * 3, q = project([pos[a], pos[a + 1], pos[a + 2]]), d = (q[0] - px) ** 2 + (q[1] - py) ** 2 + q[2] * .5; if (d < best && (q[0] - px) ** 2 + (q[1] - py) ** 2 < 160) { best = d; hit = i; } } }
+  tip.classList.toggle('on', hit >= 0); if (hit >= 0) { if (hit !== tipOn) { const m = monthOf[hit]; tip.textContent = curKey === 'commits' ? `${month(m)}: ${COMMITS[m]} commits` : `Commit ${fmt(hit + 1)}: ${REPOS[repoOf[hit]]}, ${month(m)}`; } const x = (mouse.x * .5 + .5) * innerWidth, y = (.5 - mouse.y * .5) * cv.clientHeight; tip.style.transform = `translate(${Math.min(x + 16, innerWidth - 210)}px,${Math.max(y - 40, 8)}px)`; } tipOn = hit;
   if (shown !== goal) { shown += Math.sign(goal - shown) * Math.max(1, Math.round(Math.abs(goal - shown) * .12)); countEl.textContent = fmt(shown); }
 }
 
 /* ---------- loop ---------- */
-let covered = false, last = 0, time = 0, scale = 1, slow = 0, ready = false;
-function size() { const n = stacked.matches, was = narrow; narrow = n; const h = cv.clientHeight || innerHeight; asp = innerWidth / h; const d = Math.min(devicePixelRatio || 1, narrow ? 2 : 1.75) * scale; cv.width = Math.round(innerWidth * d); cv.height = Math.round(h * d); if (was !== n) { for (const k in F) delete F[k]; mask = -1; camSet = false; } curKey = ''; }
+let covered = false, lost = false, last = 0, time = 0, scale = 1, slow = 0, ready = false;
+function size() { const n = stacked.matches, was = narrow; narrow = n; const h = cv.clientHeight || innerHeight; asp = innerWidth / h; const d = Math.min(devicePixelRatio || 1, narrow ? 2 : 1.75) * scale; const w = Math.round(innerWidth * d), q = Math.round(h * d); if (cv.width !== w) cv.width = w; if (cv.height !== q) cv.height = q;
+  // only a new layout rebuilds the scene: a phone's toolbar sliding away also fires resize
+  if (was !== n) { for (const k in F) delete F[k]; mask = -1; manual = false; camSet = false; curKey = ''; } else if (sec) fit(sec); }
 function frame(now) {
   requestAnimationFrame(frame); const raw = (now - last) / 1000; last = now; if (document.hidden) return; read();
   covered = opaque.some(e => { const r = e.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; });
-  if (covered) { labels(); return; }
-  if (frozen) { holdEl.textContent = ((now - frozeAt) / 1000).toFixed(1) + ' s'; return; }
+  if (covered || lost) { lastY = scrollY; labels(); return; }
+  if (frozen) { lastY = scrollY; holdEl.textContent = ((now - frozeAt) / 1000).toFixed(1) + ' s'; return; }
   const dt = clamp(raw, .001, .05); time += dt; if (!still) { const v = clamp((scrollY - lastY) / Math.max(raw, .004) / 1400, -2, 2); speed += (v - speed) * (1 - Math.exp(-dt * 14)); if (Math.abs(speed) < .004) speed = 0; } lastY = scrollY; phase += still ? 0 : dt * (debt > 0 ? 5 : .7); if (debt > 0) debt -= dt * 4;
   if (ready && raw < .2) { slow = slow * .96 + raw * .04; if (slow > .024 && scale > .55) { scale -= .15; slow = .016; size(); } }
   const n = Math.ceil(dt / .009); mouse.w = mouse.on ? hitPlane(mouse.x, mouse.y) : null; for (let i = 0; i < n; i++) step(dt / n, time);
@@ -270,7 +272,7 @@ function frame(now) {
 }
 
 /* ---------- input ---------- */
-const at = e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; mouse.ui = !!e.target.closest?.('a,button,summary'); };
+const at = e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / (cv.clientHeight || innerHeight) * 2; mouse.ui = !!e.target.closest?.('a,button,summary'); };
 addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse.on = true; at(e); }, { passive: true });
 document.addEventListener('pointerleave', () => mouse.on = false);
 addEventListener('click', e => { if (!gl || e.target.closest('a,button,summary,[data-cover]')) return; if (curKey.startsWith('app') && !e.target.closest('.pin>*')) pick(app + 1); if (still) return; at(e); const p = hitPlane(mouse.x, mouse.y); if (e.pointerType === 'touch') mouse.on = false; if (p) waves.push({ p, t: 0 }); });
@@ -287,7 +289,9 @@ $$('details').forEach(d => d.addEventListener('toggle', () => sec && fit(sec)));
 for (const e of $$('#contact a[href^=mailto]')) { for (const n of ['pointerenter', 'focus']) e.addEventListener(n, () => drop = true); for (const n of ['pointerleave', 'blur']) e.addEventListener(n, () => drop = false); }
 
 if (gl) try {
-  initGL(); size(); addEventListener('resize', size); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.add('nogl'); });
+  initGL(); size(); addEventListener('resize', size); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; root.classList.add('nogl'); root.classList.remove('gl'); });
+  cv.addEventListener('webglcontextrestored', () => { try { initGL(); lost = false; root.classList.remove('nogl'); root.classList.add('gl'); size(); } catch (e) { console.error(e); } });
+  document.fonts?.ready.then(() => sec && fit(sec));
   root.classList.add('gl'); read(); requestAnimationFrame(t => { last = t; frame(t); setTimeout(() => ready = true, 3000); });
 } catch (e) { console.error(e); root.classList.add('nogl'); }
 if (root.classList.contains('nogl')) { const f = () => { read(); requestAnimationFrame(f); }; f(); }
