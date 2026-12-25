@@ -178,6 +178,7 @@ function step(dt, t) {
     if (mine && m) { const dx = pos[a] - m[0], dy = pos[a + A] - m[A], d2 = dx * dx + dy * dy; if (d2 < rad * rad * 4) { const g = Math.exp(-d2 / (rad * rad) * 2.4); lift += g * 6.5; const d = Math.sqrt(d2) + .4; x += dx / d * g * 2.6; if (f.floor) z += dy / d * g * 2.6; else y += dy / d * g * 2.6; ang = g * 1.1; } }
     for (const w of waves) { const dx = pos[a] - w.p[0], dy = pos[a + A] - w.p[A], d = Math.hypot(dx, dy) + .01, q = d - w.t * 58, g = Math.exp(-q * q / 26) * Math.exp(-w.t * 1.5); if (g > .02) { vel[a + up] += g * 420 * dt; vel[a] += dx / d * g * 120 * dt; vel[a + A] += dy / d * g * 120 * dt; } }
     if (i === N && f.key === 'wall') { ts[i] = drop ? 1 : 2.2; if (!drop) { x += 5; y += 5; } }
+    if (loose || speed) { const q = loose * loose, u = R[(i * 4 + 7) % (M * 4)] - .5, v = R[i * 4 + 1] - .5; x += (R[i * 4] - .5) * q * 46; y += v * q * 34 + (f.floor ? Math.abs(speed) : speed) * (.25 + R[i * 4 + 2]) * 3.2; z += (f.floor ? u * 30 : 8 + R[i * 4 + 3] * 34) * q; ang += q * 1.6; }
     if (f.floor) y += lift; else z += lift;
     const K = f.k ? 90 : 58 + R[i * 4 + 3] * 40;
     if (still) { pos[a] = x; pos[a + 1] = y; pos[a + 2] = z; vel[a] = vel[a + 1] = vel[a + 2] = 0; }
@@ -190,7 +191,7 @@ function step(dt, t) {
 }
 // on a phone the blocks get whatever height the text leaves free
 let room = null;
-function fit(sec) { room = null; if (!narrow) return; const H = cv.clientHeight, first = $('.pin>*:first-child, .foot', sec), box = $('.pin', sec), b = first.getBoundingClientRect().top - (box || sec).getBoundingClientRect().top, top = curKey === 'hero' ? 50 : 8, h = Math.max(150, b - top - 14); room = { fh: h / H * .92, sy: 1 - 2 * (top + h / 2) / H }; }
+function fit(sec) { room = null; if (!narrow) return; const H = cv.clientHeight, b = $('.pin', sec).firstElementChild.offsetTop, top = curKey === 'hero' ? 50 : curKey === 'commits' ? 34 : 8, h = Math.max(70, b - top - 14); room = { fh: h / H * .92, sy: 1 - 2 * (top + h / 2) / H }; }
 function moveCam(dt, t) {
   const f = cur, k = camSet && !still ? 1 - Math.exp(-dt * 3.2) : 1, go = { yaw: f.yaw + (f.dyaw || 0), pitch: f.pitch, x: f.at[0] + (f.dx || 0), y: f.at[1], z: f.at[2], sx: f.sx, sy: room ? room.sy : f.sy, R: f.R, tint: f.tint, dist: Math.max(f.H / (2 * FOV * (room ? room.fh : f.fh)), f.W / (2 * FOV * asp * f.fw)) };
   for (const n in go) cam[n] += (go[n] - cam[n]) * k; camSet = true;
@@ -216,19 +217,30 @@ const project = p => { const w = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + V
 
 /* ---------- scroll decides the formation ---------- */
 const worldNow = () => cur?.world || WORLD[cur?.key] || WORLD.hero;
-const panels = $$('.app'), dots = $$('#dots a'), chips = $$('#ask button'), countEl = $('#count'); let mask = 0, manual = false, shown = N, goal = N;
+const panels = $$('.app'), dots = $$('#dots button'), chips = $$('#ask button'), countEl = $('#count'); let mask = 0, manual = false, shown = N, goal = N;
 const reels = $$('.reel');
-const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 function filter(m) { if (m === mask) return; mask = m; chips.forEach((b, i) => b.setAttribute('aria-pressed', !!(m >> i & 1))); const f = get('search'); goal = f.paint(m); if (cur === f) adopt(f, true); if (still) { shown = goal; countEl.textContent = fmt(goal); } }
+// Scenes swap at a scroll position. A cover (opaque band) hides the swap: the next scene is
+// already in place underneath by the time the cover has filled the screen.
+let app = 0, sec = null, loose = 0, lastY = scrollY, speed = 0;
+const next = e => { let n = e.nextElementSibling; while (n && !n.matches('[data-f],[data-cover]')) n = n.nextElementSibling; return n; };
+const prevCover = secs.map(e => e.previousElementSibling?.matches('[data-cover]') ? e.previousElementSibling : null), thenCover = secs.map(e => !!next(e)?.matches('[data-cover]')), pins = secs.map(e => $('.pin', e));
+pins.forEach(p => [...p.children].forEach((e, i) => e.style.setProperty('--i', i)));
 function read() {
-  let s = secs[0]; for (const e of secs) if (e.getBoundingClientRect().top < innerHeight * .5) s = e;
-  let k = s.dataset.f; const p = progress(s);
-  if (k === 'apps') { const a = Math.min(7, Math.floor(p * 8)); k = 'app' + a; panels.forEach((e, i) => e.classList.toggle('on', i === a)); dots.forEach((e, i) => i === a ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current')); }
-  if (k === 'search' && !manual) { const n = clamp(Math.floor(p * 5.6), 0, 4); filter((1 << n) - 1); } else if (k !== 'search') manual = false;
+  const y = scrollY + 2, vh = innerHeight; let n = 0; secs.forEach((e, i) => { if (y >= (prevCover[i] || e).offsetTop) n = i; });
+  const s = secs[n], p = clamp((y - s.offsetTop) / Math.max(1, s.offsetHeight - (thenCover[n] || !next(s) ? vh : 0)));
+  // the last stretch before the next scene, the blocks start coming apart as you scroll
+  const span = Math.min(vh * .25, s.offsetHeight); loose = still || thenCover[n] || !next(s) ? 0 : clamp((y - 2 - (s.offsetTop + s.offsetHeight - span)) / span);
+  if (s !== sec) { const dir = !sec || n > secs.indexOf(sec) ? 1 : -1; root.style.setProperty('--dir', dir); sec = s; pins.forEach((e, i) => { if (i !== n) e.classList.remove('on', 'pre'); }); const e = pins[n]; e.scrollTop = 0; e.classList.add('pre'); e.offsetWidth; e.classList.remove('pre'); e.classList.add('on'); root.classList.toggle('athero', n === 0); }
+  pins[n].style.opacity = clamp(1.15 - loose * 2.6); // the text is gone before the blocks reach it
+  let k = s.dataset.f; if (k === 'apps') k = 'app' + app;
+  if (k === 'search' && !manual) filter((1 << clamp(Math.floor(p * 5.4), 0, 4)) - 1); else if (k !== 'search') manual = false;
   if (k !== curKey) { curKey = k; cur = get(k); adopt(cur); root.style.setProperty('--ink', worldNow()[1]); root.style.setProperty('--world', worldNow()[0]); $('meta[name=theme-color]').content = worldNow()[0]; drop = false; fit(s); }
   if (!still) reels.forEach((e, i) => { const b = e.getBoundingClientRect(); if (b.bottom < -200 || b.top > innerHeight + 200) return; const q = clamp((innerHeight - b.top) / (innerHeight + b.height)), room = e.scrollWidth - innerWidth; e.style.transform = `translateX(${(-(i ? 1 - q : q) * room).toFixed(1)}px)`; });
-  if (k === 'commits') { cur.dyaw = (p - .5) * .9; } if (k === 'search') cur.dyaw = (p - .5) * .35;
+  if (k === 'commits') cur.dyaw = (p - .5) * .9; if (k === 'search') cur.dyaw = (p - .5) * .35;
 }
+function pick(i) { app = (i + 8) % 8; panels.forEach((e, n) => e.classList.toggle('on', n === app)); dots.forEach((e, n) => e.setAttribute('aria-pressed', n === app)); }
+pick(0);
 
 /* ---------- little readouts ---------- */
 const tip = $('#tip'), tagEls = { commits: $$('#labels .m'), search: $$('#labels .p') }; let tipOn = -1;
@@ -247,7 +259,7 @@ function frame(now) {
   covered = opaque.some(e => { const r = e.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; });
   if (covered) { labels(); return; }
   if (frozen) { holdEl.textContent = ((now - frozeAt) / 1000).toFixed(1) + ' s'; return; }
-  const dt = clamp(raw, .001, .05); time += dt; phase += still ? 0 : dt * (debt > 0 ? 5 : .7); if (debt > 0) debt -= dt * 4;
+  const dt = clamp(raw, .001, .05); time += dt; if (!still) { const v = clamp((scrollY - lastY) / Math.max(raw, .004) / 1400, -2, 2); speed += (v - speed) * (1 - Math.exp(-dt * 14)); if (Math.abs(speed) < .004) speed = 0; } lastY = scrollY; phase += still ? 0 : dt * (debt > 0 ? 5 : .7); if (debt > 0) debt -= dt * 4;
   if (ready && raw < .2) { slow = slow * .96 + raw * .04; if (slow > .024 && scale > .55) { scale -= .15; slow = .016; size(); } }
   const n = Math.ceil(dt / .009); mouse.w = mouse.on ? hitPlane(mouse.x, mouse.y) : null; for (let i = 0; i < n; i++) step(dt / n, time);
   moveCam(dt, time); draw(); labels();
@@ -257,13 +269,17 @@ function frame(now) {
 const at = e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = 1 - e.clientY / innerHeight * 2; mouse.ui = !!e.target.closest?.('a,button,summary'); };
 addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mouse.on = true; at(e); }, { passive: true });
 document.addEventListener('pointerleave', () => mouse.on = false);
-addEventListener('click', e => { if (still || !gl || e.target.closest('a,button,summary,[data-cover]')) return; at(e); const p = hitPlane(mouse.x, mouse.y); if (e.pointerType === 'touch') mouse.on = false; if (p) waves.push({ p, t: 0 }); });
+addEventListener('click', e => { if (!gl || e.target.closest('a,button,summary,[data-cover]')) return; if (curKey.startsWith('app') && !e.target.closest('.pin>*')) pick(app + 1); if (still) return; at(e); const p = hitPlane(mouse.x, mouse.y); if (e.pointerType === 'touch') mouse.on = false; if (p) waves.push({ p, t: 0 }); });
 chips.forEach((b, i) => b.addEventListener('click', () => { manual = true; filter(mask ^ 1 << i); }));
 const hold = $('#hold'), holdEl = $('#held'), said = $('#said');
 const block = () => { if (frozen) return; frozen = true; frozeAt = performance.now(); hold.classList.add('on'); }, free = () => { if (!frozen) return; frozen = false; const s = (performance.now() - frozeAt) / 1000; debt = Math.min(s * 2, 3); hold.classList.remove('on'); holdEl.textContent = ''; said.textContent = `You just hung the page for ${s.toFixed(1)} seconds. Annoying, right?`; if (!still && cur) waves.push({ p: [0, 0, 0], t: 0 }); };
 hold.addEventListener('pointerdown', e => { hold.setPointerCapture(e.pointerId); block(); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) hold.addEventListener(n, free);
 hold.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) block(); } }); hold.addEventListener('keyup', free); hold.addEventListener('contextmenu', e => e.preventDefault());
-dots.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); const s = $('#apps'), y = s.getBoundingClientRect().top + scrollY; scrollTo({ top: y + (s.offsetHeight - innerHeight) * (i + .5) / 8, behavior: still ? 'auto' : 'smooth' }); }));
+dots.forEach((a, i) => a.addEventListener('click', () => pick(i)));
+let sx = 0, sy = 0; addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (!covered && curKey.startsWith('app') && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.6) pick(app - Math.sign(dx)); }, { passive: true });
+addEventListener('focusin', e => { const p = e.target.closest('.pin'), s = p?.closest('[data-f]'); if (s && s !== sec && e.target.matches(':focus-visible')) scrollTo({ top: s.offsetTop, behavior: 'instant' }); });
+$$('details').forEach(d => d.addEventListener('toggle', () => sec && fit(sec)));
 for (const e of $$('#contact a[href^=mailto]')) { for (const n of ['pointerenter', 'focus']) e.addEventListener(n, () => drop = true); for (const n of ['pointerleave', 'blur']) e.addEventListener(n, () => drop = false); }
 
 if (gl) try {
